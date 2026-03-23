@@ -1,0 +1,8 @@
+﻿============================================================
+系统信息采集报告
+生成时间: 2026-03-23 10:32:16
+============================================================
+
+[系统服务状态]
+  关键服务 : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+
