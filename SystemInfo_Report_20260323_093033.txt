@@ -1,0 +1,12 @@
+﻿============================================================
+System Information Collection Report
+Generated: 2026-03-23 09:30:33
+============================================================
+
+[SystemStatus]
+  BootInfo : System.Collections.Hashtable
+  CPU : System.Collections.Hashtable
+  Memory : System.Collections.Hashtable
+  Network : System.Collections.Hashtable
+  DiskSpace : System.Collections.Hashtable System.Collections.Hashtable
+

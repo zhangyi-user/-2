@@ -1,0 +1,25 @@
+﻿============================================================
+System Information Collection Report
+Generated: 2026-03-23 09:35:49
+============================================================
+
+[UserConfig]
+  EnvironmentVariables : System.Collections.Hashtable
+  StartupItems : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+  NetworkAdapters : System.Collections.Hashtable
+  ScheduledTasks : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+
+[SystemStatus]
+  BootInfo : System.Collections.Hashtable
+  CPU : System.Collections.Hashtable
+  Memory : System.Collections.Hashtable
+  Network : System.Collections.Hashtable
+  DiskSpace : System.Collections.Hashtable System.Collections.Hashtable
+
+[Hardware]
+  Motherboard : System.Collections.Hashtable
+  Disks : System.Collections.Hashtable
+  CPU : System.Collections.Hashtable
+  Memory : System.Collections.Hashtable
+  GPU : System.Collections.Hashtable
+

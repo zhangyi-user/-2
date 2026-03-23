@@ -1,0 +1,6 @@
+﻿"Category","Item","Value"
+"Hardware","Motherboard","System.Collections.Hashtable"
+"Hardware","Disks","System.Object[]"
+"Hardware","CPU","System.Collections.Hashtable"
+"Hardware","Memory","System.Collections.Hashtable"
+"Hardware","GPU","System.Object[]"

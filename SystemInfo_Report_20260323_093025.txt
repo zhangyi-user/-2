@@ -1,0 +1,12 @@
+﻿============================================================
+System Information Collection Report
+Generated: 2026-03-23 09:30:25
+============================================================
+
+[Hardware]
+  Motherboard : System.Collections.Hashtable
+  Disks : System.Collections.Hashtable
+  CPU : System.Collections.Hashtable
+  Memory : System.Collections.Hashtable
+  GPU : System.Collections.Hashtable
+
