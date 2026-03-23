@@ -1,0 +1,34 @@
+﻿============================================================
+系统信息采集报告
+生成时间: 2026-03-23 10:33:42
+============================================================
+
+[硬件资产]
+  主板 : System.Collections.Hashtable
+  内存 : System.Collections.Hashtable
+  处理器 : System.Collections.Hashtable
+  显卡 : System.Collections.Hashtable
+  磁盘 : System.Collections.Hashtable
+
+[系统服务状态]
+  关键服务 : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+
+[诊断摘要]
+  预警信息 : ⚡ 以下关键服务已停止: Windows 更新
+  系统信息 : System.Collections.Hashtable
+  整体健康度 : 良好
+  健康指标 : System.Collections.Hashtable
+
+[用户配置]
+  环境变量 : System.Collections.Hashtable
+  开机启动项 : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+  计划任务 : System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable System.Collections.Hashtable
+  网络适配器 : System.Collections.Hashtable
+
+[系统状态]
+  CPU状态 : System.Collections.Hashtable
+  内存状态 : System.Collections.Hashtable
+  开机信息 : System.Collections.Hashtable
+  磁盘空间 : System.Collections.Hashtable System.Collections.Hashtable
+  网络状态 : System.Collections.Hashtable
+

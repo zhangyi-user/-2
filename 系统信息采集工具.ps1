@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
 系统信息采集工具 - 用于采集硬件资产、系统状态和用户环境配置的命令行工具
 .DESCRIPTION
@@ -6,30 +6,38 @@
 1. 采集硬件资产明细 - CPU、内存、主板、显卡、磁盘信息
 2. 记录系统运行状态 - 开机时长、CPU使用率、内存使用率、磁盘空间、网络状态
 3. 导出用户环境配置 - 环境变量、启动项、计划任务、网络适配器
-4. 支持导出为JSON、CSV、TXT格式
+4. 记录系统服务状态 - 关键服务的运行状态、服务名称、启动类型
+5. 生成快速诊断摘要 - 系统健康度提示、预警信息
+6. 支持导出为JSON、CSV、TXT格式
 #>
 
 param(
     [Parameter(Mandatory = $false)]
     [switch]$硬件信息,
-    
+
     [Parameter(Mandatory = $false)]
     [switch]$系统状态,
-    
+
     [Parameter(Mandatory = $false)]
     [switch]$用户配置,
-    
+
+    [Parameter(Mandatory = $false)]
+    [switch]$服务状态,
+
+    [Parameter(Mandatory = $false)]
+    [switch]$诊断摘要,
+
     [Parameter(Mandatory = $false)]
     [switch]$全部信息,
-    
+
     [Parameter(Mandatory = $false)]
     [string]$导出格式 = "TXT",
-    
+
     [Parameter(Mandatory = $false)]
     [string]$输出路径 = ".\系统信息报告"
 )
 
-$Script:脚本版本 = "1.0.0"
+$Script:脚本版本 = "1.1.0"
 $Script:报告数据 = @{}
 
 function 转换为可读大小 {
@@ -451,6 +459,294 @@ function 获取用户配置 {
     return $用户配置数据
 }
 
+function 获取系统服务状态 {
+    写入区域标题 "系统服务状态"
+
+    $服务数据 = @{}
+    $关键服务列表 = @(
+        "Windows Update", "wuauserv",
+        "Windows Firewall", "MpsSvc",
+        "Windows Defender", "WinDefend",
+        "DHCP Client", "Dhcp",
+        "DNS Client", "Dnscache",
+        "Network Connections", "Netman",
+        "Print Spooler", "Spooler",
+        "Remote Desktop Services", "TermService",
+        "Security Center", "wscsvc",
+        "System Event Notification Service", "SENS",
+        "Task Scheduler", "Schedule",
+        "Windows Event Log", "EventLog",
+        "Windows Management Instrumentation", "Winmgmt",
+        "Workstation", "LanmanWorkstation",
+        "Server", "LanmanServer"
+    )
+
+    try {
+        $所有服务 = Get-Service | Where-Object { $_.Name -in $关键服务列表 -or $_.DisplayName -in $关键服务列表 }
+        $服务列表 = @()
+
+        Write-Host ""
+        Write-Host "【关键系统服务状态】" -ForegroundColor Yellow
+
+        foreach ($服务 in $所有服务) {
+            $服务详情 = Get-CimInstance Win32_Service -Filter "Name='$($服务.Name)'" -ErrorAction SilentlyContinue
+
+            $服务信息 = @{
+                "服务名称" = $服务.Name
+                "显示名称" = $服务.DisplayName
+                "状态" = switch ($服务.Status) {
+                    "Running" { "正在运行" }
+                    "Stopped" { "已停止" }
+                    "Paused" { "已暂停" }
+                    default { $服务.Status }
+                }
+                "启动类型" = switch ($服务详情.StartMode) {
+                    "Auto" { "自动" }
+                    "Manual" { "手动" }
+                    "Disabled" { "禁用" }
+                    default { $服务详情.StartMode }
+                }
+                "服务类型" = $服务详情.ServiceType
+                "登录身份" = $服务详情.StartName
+            }
+            $服务列表 += $服务信息
+
+            $状态颜色 = switch ($服务.Status) {
+                "Running" { [ConsoleColor]::Green }
+                "Stopped" { [ConsoleColor]::Red }
+                default { [ConsoleColor]::Yellow }
+            }
+
+            写入项目 $服务信息.显示名称 "$($服务信息.状态) (启动类型: $($服务信息.启动类型))" -颜色 $状态颜色
+        }
+
+        $服务数据["关键服务"] = $服务列表
+
+        $运行中服务数 = ($服务列表 | Where-Object { $_.状态 -eq "正在运行" }).Count
+        $已停止服务数 = ($服务列表 | Where-Object { $_.状态 -eq "已停止" }).Count
+
+        Write-Host ""
+        Write-Host "服务统计: 运行中 $运行中服务数 个, 已停止 $已停止服务数 个" -ForegroundColor Cyan
+    }
+    catch {
+        Write-Host "  获取系统服务状态失败: $_" -ForegroundColor Red
+    }
+
+    $Script:报告数据["系统服务状态"] = $服务数据
+    return $服务数据
+}
+
+function 生成诊断摘要 {
+    写入区域标题 "系统快速诊断摘要"
+
+    $诊断数据 = @{}
+    $预警列表 = @()
+    $健康指标 = @{}
+
+    Write-Host ""
+    Write-Host "【系统概览】" -ForegroundColor Yellow
+
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem
+        $计算机系统 = Get-CimInstance Win32_ComputerSystem
+
+        $系统信息 = @{
+            "计算机名" = $env:COMPUTERNAME
+            "操作系统" = $os.Caption
+            "版本" = $os.Version
+            "架构" = $os.OSArchitecture
+            "制造商" = $计算机系统.Manufacturer
+            "型号" = $计算机系统.Model
+        }
+        $诊断数据["系统信息"] = $系统信息
+
+        写入项目 "计算机名" $系统信息.计算机名
+        写入项目 "操作系统" $系统信息.操作系统
+        写入项目 "系统版本" $系统信息.版本
+    }
+    catch {
+        Write-Host "  获取系统概览失败: $_" -ForegroundColor Red
+    }
+
+    Write-Host ""
+    Write-Host "【健康指标】" -ForegroundColor Yellow
+
+    try {
+        $CPU使用率 = Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average | Select-Object -ExpandProperty Average
+        $CPU使用率数值 = [math]::Round($CPU使用率, 2)
+        $健康指标["CPU使用率"] = "$CPU使用率数值 %"
+
+        $CPU状态 = if ($CPU使用率数值 -gt 90) { "严重" } elseif ($CPU使用率数值 -gt 70) { "警告" } else { "正常" }
+        $CPU颜色 = if ($CPU使用率数值 -gt 90) { [ConsoleColor]::Red } elseif ($CPU使用率数值 -gt 70) { [ConsoleColor]::Yellow } else { [ConsoleColor]::Green }
+
+        写入项目 "CPU 使用率" "$CPU使用率数值 % ($CPU状态)" -颜色 $CPU颜色
+
+        if ($CPU使用率数值 -gt 90) {
+            $预警列表 += "⚠ CPU使用率过高 ($CPU使用率数值%)，可能存在性能瓶颈"
+        }
+        elseif ($CPU使用率数值 -gt 70) {
+            $预警列表 += "⚡ CPU使用率较高 ($CPU使用率数值%)，建议关注"
+        }
+    }
+    catch {
+        Write-Host "  获取CPU使用率失败" -ForegroundColor Red
+    }
+
+    try {
+        $os = Get-CimInstance Win32_OperatingSystem
+        $总可见内存 = $os.TotalVisibleMemorySize * 1KB
+        $可用物理内存 = $os.FreePhysicalMemory * 1KB
+        $内存使用率 = [math]::Round((($总可见内存 - $可用物理内存) / $总可见内存) * 100, 2)
+        $健康指标["内存使用率"] = "$内存使用率 %"
+
+        $内存状态 = if ($内存使用率 -gt 90) { "严重" } elseif ($内存使用率 -gt 80) { "警告" } else { "正常" }
+        $内存颜色 = if ($内存使用率 -gt 90) { [ConsoleColor]::Red } elseif ($内存使用率 -gt 80) { [ConsoleColor]::Yellow } else { [ConsoleColor]::Green }
+
+        写入项目 "内存使用率" "$内存使用率 % ($内存状态)" -颜色 $内存颜色
+
+        if ($内存使用率 -gt 90) {
+            $预警列表 += "⚠ 内存使用率过高 ($内存使用率%)，建议关闭不必要的程序"
+        }
+        elseif ($内存使用率 -gt 80) {
+            $预警列表 += "⚡ 内存使用率较高 ($内存使用率%)，建议关注"
+        }
+    }
+    catch {
+        Write-Host "  获取内存使用率失败" -ForegroundColor Red
+    }
+
+    try {
+        $逻辑磁盘 = Get-CimInstance Win32_LogicalDisk | Where-Object { $_.DriveType -eq 3 }
+        $磁盘警告 = @()
+
+        foreach ($磁盘 in $逻辑磁盘) {
+            if ($磁盘.Size -and $磁盘.FreeSpace) {
+                $使用率 = [math]::Round((($磁盘.Size - $磁盘.FreeSpace) / $磁盘.Size) * 100, 2)
+                $可用GB = [math]::Round($磁盘.FreeSpace / 1GB, 2)
+
+                if ($使用率 -gt 95) {
+                    $磁盘警告 += "严重"
+                    $预警列表 += "⚠ 磁盘 $($磁盘.DeviceID) 空间严重不足 (使用率 $使用率%)，仅剩 $可用GB GB"
+                }
+                elseif ($使用率 -gt 85) {
+                    $磁盘警告 += "警告"
+                    $预警列表 += "⚡ 磁盘 $($磁盘.DeviceID) 空间不足 (使用率 $使用率%)，建议清理"
+                }
+                elseif ($使用率 -gt 70) {
+                    $磁盘警告 += "注意"
+                }
+
+                $磁盘颜色 = if ($使用率 -gt 95) { [ConsoleColor]::Red } elseif ($使用率 -gt 85) { [ConsoleColor]::Yellow } else { [ConsoleColor]::Green }
+                写入项目 "磁盘 $($磁盘.DeviceID)" "使用率 $使用率 % (可用: $可用GB GB)" -颜色 $磁盘颜色
+            }
+        }
+
+        $健康指标["磁盘状态"] = if ($磁盘警告 -contains "严重") { "严重" } elseif ($磁盘警告 -contains "警告") { "警告" } else { "正常" }
+    }
+    catch {
+        Write-Host "  获取磁盘空间失败" -ForegroundColor Red
+    }
+
+    try {
+        $最后启动时间 = $os.LastBootUpTime
+        $运行时长 = (Get-Date) - $最后启动时间
+        $运行天数 = $运行时长.Days
+
+        写入项目 "系统运行时长" "$运行天数 天 $($运行时长.Hours) 小时"
+
+        if ($运行天数 -gt 30) {
+            $预警列表 += "⚡ 系统已连续运行 $运行天数 天，建议重启以释放资源"
+        }
+
+        $健康指标["运行时长"] = "$运行天数 天"
+    }
+    catch {
+        Write-Host "  获取运行时长失败" -ForegroundColor Red
+    }
+
+    Write-Host ""
+    Write-Host "【网络状态】" -ForegroundColor Yellow
+
+    try {
+        $网络适配器 = Get-NetAdapter | Where-Object { $_.Status -eq 'Up' }
+        $活动连接数 = $网络适配器.Count
+
+        $网络状态 = if ($活动连接数 -eq 0) { "无连接" } else { "正常 ($活动连接数 个活动连接)" }
+        $网络颜色 = if ($活动连接数 -eq 0) { [ConsoleColor]::Red } else { [ConsoleColor]::Green }
+
+        写入项目 "网络连接" $网络状态 -颜色 $网络颜色
+
+        if ($活动连接数 -eq 0) {
+            $预警列表 += "⚠ 无网络连接，请检查网络配置"
+        }
+
+        $健康指标["网络状态"] = $网络状态
+    }
+    catch {
+        Write-Host "  获取网络状态失败" -ForegroundColor Red
+    }
+
+    Write-Host ""
+    Write-Host "【服务状态】" -ForegroundColor Yellow
+
+    try {
+        $关键服务列表 = @("wuauserv", "MpsSvc", "WinDefend", "Dhcp", "Dnscache", "Spooler")
+        $停止的关键服务 = @()
+
+        foreach ($服务名 in $关键服务列表) {
+            $服务 = Get-Service -Name $服务名 -ErrorAction SilentlyContinue
+            if ($服务 -and $服务.Status -eq 'Stopped') {
+                $停止的关键服务 += $服务.DisplayName
+            }
+        }
+
+        $服务状态 = if ($停止的关键服务.Count -gt 0) { "警告 ($($停止的关键服务.Count) 个关键服务已停止)" } else { "正常" }
+        $服务颜色 = if ($停止的关键服务.Count -gt 0) { [ConsoleColor]::Yellow } else { [ConsoleColor]::Green }
+
+        写入项目 "关键服务" $服务状态 -颜色 $服务颜色
+
+        if ($停止的关键服务.Count -gt 0) {
+            $预警列表 += "⚡ 以下关键服务已停止: $($停止的关键服务 -join ', ')"
+        }
+
+        $健康指标["服务状态"] = $服务状态
+    }
+    catch {
+        Write-Host "  获取服务状态失败" -ForegroundColor Red
+    }
+
+    Write-Host ""
+    Write-Host "【预警信息】" -ForegroundColor Yellow
+
+    if ($预警列表.Count -gt 0) {
+        foreach ($预警 in $预警列表) {
+            Write-Host "  $预警" -ForegroundColor Red
+        }
+    }
+    else {
+        Write-Host "  ✓ 系统运行正常，无预警信息" -ForegroundColor Green
+    }
+
+    Write-Host ""
+    Write-Host "【整体健康度评估】" -ForegroundColor Yellow
+
+    $严重问题数 = ($预警列表 | Where-Object { $_ -match "⚠" }).Count
+    $警告问题数 = ($预警列表 | Where-Object { $_ -match "⚡" }).Count
+
+    $整体健康度 = if ($严重问题数 -gt 0) { "需关注" } elseif ($警告问题数 -gt 0) { "良好" } else { "优秀" }
+    $健康度颜色 = if ($严重问题数 -gt 0) { [ConsoleColor]::Red } elseif ($警告问题数 -gt 0) { [ConsoleColor]::Yellow } else { [ConsoleColor]::Green }
+
+    写入项目 "健康度评级" $整体健康度 -颜色 $健康度颜色
+    写入项目 "问题统计" "严重: $严重问题数, 警告: $警告问题数"
+
+    $诊断数据["健康指标"] = $健康指标
+    $诊断数据["预警信息"] = $预警列表
+    $诊断数据["整体健康度"] = $整体健康度
+
+    $Script:报告数据["诊断摘要"] = $诊断数据
+    return $诊断数据
+}
+
 function 导出报告 {
     param(
         [Parameter(Mandatory = $true)]
@@ -472,12 +768,38 @@ function 导出报告 {
         "CSV" {
             $csv路径 = "$完整路径.csv"
             $csv数据 = @()
+
+            function 转换值为字符串CSV {
+                param($值)
+                if ($值 -is [System.Collections.Hashtable]) {
+                    $结果 = @()
+                    foreach ($键 in $值.Keys) {
+                        $子值 = 转换值为字符串CSV -值 $值[$键]
+                        $结果 += "$键 : $子值"
+                    }
+                    return ($结果 -join "; ")
+                }
+                elseif ($值 -is [System.Collections.IEnumerable] -and $值 -isnot [string]) {
+                    $结果 = @()
+                    foreach ($元素 in $值) {
+                        $子值 = 转换值为字符串CSV -值 $元素
+                        $结果 += $子值
+                    }
+                    return ($结果 -join " | ")
+                }
+                else {
+                    return [string]$值
+                }
+            }
+
             foreach ($类别 in $Script:报告数据.Keys) {
                 foreach ($项 in $Script:报告数据[$类别].Keys) {
+                    $值 = $Script:报告数据[$类别][$项]
+                    $字符串值 = 转换值为字符串CSV -值 $值
                     $csv数据 += [PSCustomObject]@{
                         "类别" = $类别
                         "项目" = $项
-                        "值" = $Script:报告数据[$类别][$项]
+                        "值" = $字符串值
                     }
                 }
             }
@@ -493,11 +815,43 @@ function 导出报告 {
             $输出 += "生成时间: $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")"
             $输出 += "=" * 60
             $输出 += ""
-            
+
+            function 转换值为字符串 {
+                param($值)
+                if ($值 -is [System.Collections.Hashtable]) {
+                    $结果 = @()
+                    foreach ($键 in $值.Keys) {
+                        $子值 = 转换值为字符串 -值 $值[$键]
+                        $结果 += "$键 : $子值"
+                    }
+                    return ($结果 -join "; ")
+                }
+                elseif ($值 -is [System.Collections.IEnumerable] -and $值 -isnot [string]) {
+                    $结果 = @()
+                    $索引 = 0
+                    foreach ($元素 in $值) {
+                        $子值 = 转换值为字符串 -值 $元素
+                        if ($值 -is [System.Collections.Hashtable[]]) {
+                            $结果 += "[$索引] $子值"
+                        }
+                        else {
+                            $结果 += $子值
+                        }
+                        $索引++
+                    }
+                    return ($结果 -join " | ")
+                }
+                else {
+                    return [string]$值
+                }
+            }
+
             foreach ($类别 in $Script:报告数据.Keys) {
                 $输出 += "[$类别]"
                 foreach ($项 in $Script:报告数据[$类别].Keys) {
-                    $输出 += "  $项 : $($Script:报告数据[$类别][$项])"
+                    $值 = $Script:报告数据[$类别][$项]
+                    $字符串值 = 转换值为字符串 -值 $值
+                    $输出 += "  $项 : $字符串值"
                 }
                 $输出 += ""
             }
@@ -522,24 +876,30 @@ function 显示菜单 {
     Write-Host "1. 采集硬件资产信息"
     Write-Host "2. 采集系统运行状态"
     Write-Host "3. 采集用户环境配置"
-    Write-Host "4. 采集全部信息"
-    Write-Host "5. 设置导出格式 (当前: $导出格式)"
-    Write-Host "6. 导出报告"
-    Write-Host "7. 退出"
+    Write-Host "4. 采集系统服务状态"
+    Write-Host "5. 生成快速诊断摘要"
+    Write-Host "6. 采集全部信息"
+    Write-Host "7. 设置导出格式 (当前: $导出格式)"
+    Write-Host "8. 导出报告"
+    Write-Host "9. 退出"
     Write-Host ""
-    Write-Host "请输入选项 (1-7): " -NoNewline
+    Write-Host "请输入选项 (1-9): " -NoNewline
 }
 
-if ($硬件信息 -or $系统状态 -or $用户配置 -or $全部信息) {
+if ($硬件信息 -or $系统状态 -or $用户配置 -or $服务状态 -or $诊断摘要 -or $全部信息) {
     if ($硬件信息) { 获取硬件信息 }
     if ($系统状态) { 获取系统状态 }
     if ($用户配置) { 获取用户配置 }
+    if ($服务状态) { 获取系统服务状态 }
+    if ($诊断摘要) { 生成诊断摘要 }
     if ($全部信息) {
         获取硬件信息
         获取系统状态
         获取用户配置
+        获取系统服务状态
+        生成诊断摘要
     }
-    
+
     if ($导出格式 -and $Script:报告数据.Count -gt 0) {
         导出报告 -格式 $导出格式 -路径 $输出路径
     }
@@ -562,19 +922,29 @@ else {
                 Read-Host "按 Enter 继续..."
             }
             '4' {
-                获取硬件信息
-                获取系统状态
-                获取用户配置
+                获取系统服务状态
                 Read-Host "按 Enter 继续..."
             }
             '5' {
+                生成诊断摘要
+                Read-Host "按 Enter 继续..."
+            }
+            '6' {
+                获取硬件信息
+                获取系统状态
+                获取用户配置
+                获取系统服务状态
+                生成诊断摘要
+                Read-Host "按 Enter 继续..."
+            }
+            '7' {
                 Write-Host ""
                 Write-Host "请选择导出格式 (JSON/CSV/TXT): " -NoNewline
                 $导出格式 = Read-Host
                 Write-Host "导出格式已设置为: $导出格式" -ForegroundColor Green
                 Read-Host "按 Enter 继续..."
             }
-            '6' {
+            '8' {
                 if ($Script:报告数据.Count -gt 0) {
                     导出报告 -格式 $导出格式 -路径 $输出路径
                 }
@@ -583,7 +953,7 @@ else {
                 }
                 Read-Host "按 Enter 继续..."
             }
-            '7' {
+            '9' {
                 Write-Host "正在退出..." -ForegroundColor Cyan
                 exit
             }
@@ -594,3 +964,4 @@ else {
         }
     } while ($true)
 }
+
