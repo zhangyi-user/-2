@@ -1,0 +1,565 @@
+﻿{
+    "ServiceStatus":  {
+                          "StoppedAutoServices":  [
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "AsusUpdateCheck",
+                                                          "DisplayName":  "AsusUpdateCheck"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "cplspcon",
+                                                          "DisplayName":  "Intel(R) Content Protection HDCP Service"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "edgeupdate",
+                                                          "DisplayName":  "Microsoft Edge Update Service (edgeupdate)"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "gpsvc",
+                                                          "DisplayName":  "Group Policy Client"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "Intel(R) Platform License Manager Service",
+                                                          "DisplayName":  "Intel(R) Platform License Manager Service"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "MapsBroker",
+                                                          "DisplayName":  "Downloaded Maps Manager"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "RstMwService",
+                                                          "DisplayName":  "Intel(R) Storage Middleware Service"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "sppsvc",
+                                                          "DisplayName":  "Software Protection"
+                                                      },
+                                                      {
+                                                          "Status":  "Stopped",
+                                                          "Name":  "TrustedInstaller",
+                                                          "DisplayName":  "Windows Modules Installer"
+                                                      }
+                                                  ],
+                          "CriticalServices":  [
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Audiosrv",
+                                                       "DisplayName":  "Windows Audio"
+                                                   },
+                                                   {
+                                                       "StartType":  "Manual",
+                                                       "Status":  "Stopped",
+                                                       "Name":  "BITS",
+                                                       "DisplayName":  "Background Intelligent Transfer Service"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Dhcp",
+                                                       "DisplayName":  "DHCP Client"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Dnscache",
+                                                       "DisplayName":  "DNS Client"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "EventLog",
+                                                       "DisplayName":  "Windows Event Log"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "LanmanServer",
+                                                       "DisplayName":  "Server"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "LanmanWorkstation",
+                                                       "DisplayName":  "Workstation"
+                                                   },
+                                                   {
+                                                       "StartType":  "Manual",
+                                                       "Status":  "Running",
+                                                       "Name":  "PlugPlay",
+                                                       "DisplayName":  "Plug and Play"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Power",
+                                                       "DisplayName":  "Power"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Spooler",
+                                                       "DisplayName":  "Print Spooler"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Themes",
+                                                       "DisplayName":  "Themes"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "WinDefend",
+                                                       "DisplayName":  "Microsoft Defender 防病毒服务"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "Winmgmt",
+                                                       "DisplayName":  "Windows Management Instrumentation"
+                                                   },
+                                                   {
+                                                       "StartType":  "Automatic",
+                                                       "Status":  "Running",
+                                                       "Name":  "wuauserv",
+                                                       "DisplayName":  "Windows 更新"
+                                                   }
+                                               ]
+                      },
+    "UserConfig":  {
+                       "EnvironmentVariables":  {
+                                                    "SAFE_RM_PROTECTION_FLAG":  "c:\\Users\\Mayn\\AppData\\Local\\Temp\\safe-rm-protection-flag-2bb9e558-909c-4292-af29-8c4bf4ab42b6",
+                                                    "TRAE_SANDBOX_LOG_DIR":  "c:\\Users\\Mayn\\AppData\\Roaming\\Trae CN\\logs\\20260323T091448\\Modular",
+                                                    "TEMP":  "C:\\Users\\Mayn\\AppData\\Local\\Temp",
+                                                    "EFC_7836_1262719628":  "1",
+                                                    "EFC_7836_2283032206":  "1",
+                                                    "USERNAME":  "Mayn",
+                                                    "SAFE_RM_SOURCE_FLAG":  "c:\\Users\\Mayn\\AppData\\Local\\Temp\\safe-rm-source-flag-7c0f8842-aeb8-4f1f-835f-594007351a82",
+                                                    "PROCESSOR_LEVEL":  "25",
+                                                    "windir":  "C:\\Windows",
+                                                    "SAFE_RM_AUTO_ADD_TEMP":  "1",
+                                                    "TRAE_BRAND_NAME":  "Trae CN",
+                                                    "ProgramFiles":  "C:\\Program Files",
+                                                    "Path":  "c:\\\\Users\\\\Mayn\\\\.trae-cn\\\\tools\\\\trae-gopls\\\\current;c:\\\\Users\\\\Mayn\\\\.trae-cn\\\\sdks\\\\workspaces\\\\2e9554e5\\\\versions\\\\node\\\\current;c:\\\\Users\\\\Mayn\\\\.trae-cn\\\\sdks\\\\versions\\\\node\\\\current;c:\\Users\\Mayn\\.trae-cn\\tools\\trae-gopls\\current;c:\\Users\\Mayn\\.trae-cn\\sdks\\workspaces\\2e9554e5\\versions\\node\\current;c:\\Users\\Mayn\\.trae-cn\\sdks\\versions\\node\\current;C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.17.10-hotspot\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files (x86)\\Tencent\\微信web开发者工具\\dll;D:\\nod;\\;C:\\ProgramData\\chocolatey\\bin;D:\\Git\\cmd;D:\\;C:\\Users\\Mayn\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files (x86)\\Tencent\\QQGameTempest\\Hall.58195\\;D:\\Microsoft VS Code\\bin;C:\\Users\\Mayn\\AppData\\Roaming\\npm",
+                                                    "SBOX_SHARED_DATA_NAME":  "\\Sessions\\1\\BaseNamedObjects\\Host_Shared_TRAE-SBX-6840-1774232045337727200",
+                                                    "EFC_7836_3789132940":  "1",
+                                                    "TERM_PROGRAM_VERSION":  "1.107.1",
+                                                    "TRAE_SANDBOX_STORAGE_PATH":  "C:\\Users\\Mayn\\AppData\\Roaming\\Trae CN\\ModularData\\ai-agent\\sandbox",
+                                                    "PROCESSOR_IDENTIFIER":  "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+                                                    "VSCODE_PYTHON_AUTOACTIVATE_GUARD":  "1",
+                                                    "TRAE_AI_SHELL_ID":  "3",
+                                                    "AI_AGENT":  "TRAE",
+                                                    "ProgramW6432":  "C:\\Program Files",
+                                                    "TERM_PRODUCT":  "Trae",
+                                                    "TRAE_SANDBOX_COMMAND_LINE":  "powershell -ExecutionPolicy Bypass -File \"c:\\Users\\Mayn\\-2\\SystemInfoCollector.ps1\" -All -ExportFormat JSON",
+                                                    "USERPROFILE":  "C:\\Users\\Mayn",
+                                                    "USERDOMAIN_ROAMINGPROFILE":  "DESKTOP-JK3MJJQ",
+                                                    "ProgramFiles(x86)":  "C:\\Program Files (x86)",
+                                                    "XubeiGameServicePort":  "23499",
+                                                    "FPS_BROWSER_APP_PROFILE_STRING":  "Internet Explorer",
+                                                    "SAFE_RM_DENIED_PATH":  "c:\\Users\\Mayn\\-2\\.vscode;c:\\Users\\Mayn\\-2\\.vscode;c:\\Users\\Mayn\\-2\\.trae;c:\\Users\\Mayn\\-2\\.trae;c:\\Users\\Mayn\\-2\\.git;c:\\Users\\Mayn\\-2\\.git",
+                                                    "CommonProgramW6432":  "C:\\Program Files\\Common Files",
+                                                    "AHA_CHROME_CRASHPAD_PIPE_NAME":  "\\\\.\\pipe\\crashpad_13328_GJLHHYUATHIZFVDN",
+                                                    "PATHEXT":  ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+                                                    "ProgramData":  "C:\\ProgramData",
+                                                    "SESSIONNAME":  "Console",
+                                                    "TRAE_SANDBOX_CLI_PATH":  "d:\\Trae CN\\resources\\app\\modules\\sandbox\\trae-sandbox.exe",
+                                                    "SystemDrive":  "C:",
+                                                    "CommonProgramFiles":  "C:\\Program Files\\Common Files",
+                                                    "USERDOMAIN":  "DESKTOP-JK3MJJQ",
+                                                    "HOMEDRIVE":  "C:",
+                                                    "APPDATA":  "C:\\Users\\Mayn\\AppData\\Roaming",
+                                                    "JAVA_HOME":  "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.17.10-hotspot\\",
+                                                    "TERM_PROGRAM":  "vscode",
+                                                    "VSCODE_INJECTION":  "1",
+                                                    "PROCESSOR_ARCHITECTURE":  "AMD64",
+                                                    "EFC_7836_2775293581":  "1",
+                                                    "TRAE_SANDBOX_SOURCE_FLAG_PATH":  "c:\\Users\\Mayn\\AppData\\Local\\Temp\\sandbox-source-flag-6b73e26d-1a74-4cb4-8efe-dc013820b0b1",
+                                                    "LOCALAPPDATA":  "C:\\Users\\Mayn\\AppData\\Local",
+                                                    "CommonProgramFiles(x86)":  "C:\\Program Files (x86)\\Common Files",
+                                                    "ZES_ENABLE_SYSMAN":  "1",
+                                                    "TMP":  "C:\\Users\\Mayn\\AppData\\Local\\Temp",
+                                                    "LOGONSERVER":  "\\\\DESKTOP-JK3MJJQ",
+                                                    "SystemRoot":  "C:\\Windows",
+                                                    "ALLUSERSPROFILE":  "C:\\ProgramData",
+                                                    "HOMEPATH":  "\\Users\\Mayn",
+                                                    "SAFE_RM_ALLOWED_PATH":  "c:\\Users\\Mayn\\-2;c:\\Users\\Mayn\\-2",
+                                                    "isArchMatched":  "1",
+                                                    "FPS_BROWSER_USER_PROFILE_STRING":  "Default",
+                                                    "LANG":  "zh_CN.UTF-8",
+                                                    "ComSpec":  "C:\\Windows\\system32\\cmd.exe",
+                                                    "PROCESSOR_REVISION":  "2102",
+                                                    "ChocolateyInstall":  "C:\\ProgramData\\chocolatey",
+                                                    "PSExecutionPolicyPreference":  "Bypass",
+                                                    "TRAE_SANDBOX_TRACE_FILE":  "c:\\Users\\Mayn\\AppData\\Local\\Temp\\trae_sandbox_trace_3d7d9a98-48ef-4512-9459-cd1cedc62112.jsonl",
+                                                    "COLORTERM":  "truecolor",
+                                                    "VSCODE_GIT_ASKPASS_MAIN":  "d:\\Trae CN\\resources\\app\\extensions\\git\\dist\\askpass-main.js",
+                                                    "VSCODE_GIT_ASKPASS_NODE":  "D:\\Trae CN\\Trae CN.exe",
+                                                    "GIT_ASKPASS":  "d:\\Trae CN\\resources\\app\\extensions\\git\\dist\\askpass.sh",
+                                                    "NUMBER_OF_PROCESSORS":  "12",
+                                                    "COMPUTERNAME":  "DESKTOP-JK3MJJQ",
+                                                    "ChocolateyLastPathUpdate":  "134127867428510898",
+                                                    "TRAE_SANDBOX_CONFIG_NAME":  "69c096bc9eb7b46dfe44c47c",
+                                                    "OLLAMA_ORIGINS":  "chrome-extension://*",
+                                                    "TRAE_JWT_TOKEN_PATH":  "C:\\Users\\Mayn\\.trae-cn\\trae-jwt-token",
+                                                    "PSModulePath":  "C:\\Users\\Mayn\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+                                                    "TRAE_SANDBOX_DUMP_DIR":  "C:\\Users\\Mayn\\AppData\\Roaming\\Trae CN\\Crashpad\\sandbox-pending",
+                                                    "DriverData":  "C:\\Windows\\System32\\Drivers\\DriverData",
+                                                    "OS":  "Windows_NT",
+                                                    "PUBLIC":  "C:\\Users\\Public",
+                                                    "EFC_7836_1592913036":  "1",
+                                                    "OneDrive":  "C:\\Users\\Mayn\\OneDrive",
+                                                    "VSCODE_GIT_IPC_HANDLE":  "\\\\.\\pipe\\vscode-git-01f9f0b765-sock",
+                                                    "VSCODE_GIT_ASKPASS_EXTRA_ARGS":  ""
+                                                },
+                       "StartupItems":  [
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "C:\\Users\\Mayn\\AppData\\Roaming\\360huabao\\360huabao.exe /hb:5 /from:2",
+                                                "Name":  "360huabao",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"D:\\steam\\steam.exe\" -silent",
+                                                "Name":  "Steam",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "C:\\Program Files (x86)\\DingDing\\DingtalkLauncher.exe /autorun",
+                                                "Name":  "DingTalk",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Users\\Mayn\\AppData\\Roaming\\baidu\\BaiduNetdisk\\YunDetectService.exe\"",
+                                                "Name":  "BaiduYunDetect",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Users\\Mayn\\AppData\\Local\\Programs\\Quark\\quark.exe\" --launch-from=loginitem",
+                                                "Name":  "quark",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Users\\Mayn\\AppData\\Local\\QuarkUpdater\\QuarkUpdater\\1.0.0.21\\updater.exe\" --wake --enable-logging --vmodule=*/components/winhttp/*=1,*/components/update_client/*=2,*/chrome/updater/*=2,*/chrome/updater/quark/*=2,*/quark/utils/*=2",
+                                                "Name":  "QuarkUpdaterTaskUser1.0.0.21",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Program Files\\LGHUB\\system_tray\\lghub_system_tray.exe\" --minimized",
+                                                "Name":  "LGHUB",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "C:\\Users\\Mayn\\AppData\\Local\\nn\\nn.exe",
+                                                "Name":  "nn",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Users\\Mayn\\AppData\\Local\\Feishu\\Feishu.exe\"",
+                                                "Name":  "Feishu",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "DESKTOP-JK3MJJQ\\Mayn",
+                                                "Command":  "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window --win-session-start",
+                                                "Name":  "MicrosoftEdgeAutoLaunch_252156611891A16B5654035D34A4B521",
+                                                "Location":  "HKU\\S-1-5-21-14508284-3392532388-2534651524-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "Public",
+                                                "Command":  "%windir%\\system32\\SecurityHealthSystray.exe",
+                                                "Name":  "SecurityHealth",
+                                                "Location":  "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "Public",
+                                                "Command":  "\"C:\\Windows\\System32\\DriverStore\\FileRepository\\realtekservice.inf_amd64_c2fa179f72a88c18\\RtkAudUService64.exe\" -background",
+                                                "Name":  "RtkAudUService",
+                                                "Location":  "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            },
+                                            {
+                                                "User":  "Public",
+                                                "Command":  "\"C:\\Program Files\\Realtek\\Audio\\HDA\\RAVCpl64.exe\" -s",
+                                                "Name":  "RTHDVCPL",
+                                                "Location":  "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+                                            }
+                                        ],
+                       "NetworkAdapters":  [
+                                               {
+                                                   "Name":  "以太网 3",
+                                                   "Description":  "Realtek PCIe GbE Family Controller #2",
+                                                   "LinkSpeed":  "1 Gbps",
+                                                   "MTU":  1500,
+                                                   "Status":  "Up",
+                                                   "MacAddress":  "00-E2-69-9C-EA-47"
+                                               }
+                                           ],
+                       "ScheduledTasks":  [
+                                              {
+                                                  "TaskName":  "OneDrive Per-Machine Standalone Update Task",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "OneDrive Reporting Task-S-1-5-21-14508284-3392532388-2534651524-1001",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "OneDrive Startup Task-S-1-5-21-14508284-3392532388-2534651524-1001",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Openclaw Gateway",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "WpsUpdateLogonTask_Mayn",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "WpsUpdateTask_Mayn",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "WpsWakeWnsLogonTask",
+                                                  "Path":  "\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office Actions Server",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office Automatic Updates 2.0",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office Background Push Maintenance",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office ClickToRun Service Monitor",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office Feature Updates",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "Office Feature Updates Logon",
+                                                  "Path":  "\\Microsoft\\Office\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  ".NET Framework NGEN v4.0.30319",
+                                                  "Path":  "\\Microsoft\\Windows\\.NET Framework\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  ".NET Framework NGEN v4.0.30319 64",
+                                                  "Path":  "\\Microsoft\\Windows\\.NET Framework\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "RecoverabilityToastTask",
+                                                  "Path":  "\\Microsoft\\Windows\\AccountHealth\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "AD RMS Rights Policy Template Management (Manual)",
+                                                  "Path":  "\\Microsoft\\Windows\\Active Directory Rights Management Services Client\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "PolicyConverter",
+                                                  "Path":  "\\Microsoft\\Windows\\AppID\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "VerifiedPublisherCertStoreCheck",
+                                                  "Path":  "\\Microsoft\\Windows\\AppID\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              },
+                                              {
+                                                  "TaskName":  "MareBackup",
+                                                  "Path":  "\\Microsoft\\Windows\\Application Experience\\",
+                                                  "NextRunTime":  "None",
+                                                  "LastRunTime":  "Never",
+                                                  "State":  3
+                                              }
+                                          ]
+                   },
+    "SystemStatus":  {
+                         "BootInfo":  {
+                                          "Uptime":  "59 mins 51 secs",
+                                          "LastBootTime":  "2026-03-23 09:14:15"
+                                      },
+                         "CPU":  {
+                                     "CurrentUsage":  "4 %"
+                                 },
+                         "Memory":  {
+                                        "UsedMemory":  "13.73 GB",
+                                        "UsagePercent":  "42.99 %",
+                                        "TotalMemory":  "31.95 GB",
+                                        "FreeMemory":  "18.21 GB"
+                                    },
+                         "Network":  [
+                                         {
+                                             "Description":  "Realtek PCIe GbE Family Controller #2",
+                                             "Gateway":  "192.168.1.1",
+                                             "DHCPEnabled":  "Yes",
+                                             "IPAddress":  "192.168.1.16",
+                                             "DNSServers":  "192.168.1.1",
+                                             "SubnetMask":  "255.255.255.0"
+                                         }
+                                     ],
+                         "DiskSpace":  [
+                                           {
+                                               "UsagePercent":  "59.89 %",
+                                               "VolumeName":  "Windows",
+                                               "Drive":  "C:",
+                                               "FreeSpace":  "80.23 GB",
+                                               "TotalSize":  "200.00 GB",
+                                               "UsedSpace":  "119.77 GB"
+                                           },
+                                           {
+                                               "UsagePercent":  "56.51 %",
+                                               "VolumeName":  "",
+                                               "Drive":  "D:",
+                                               "FreeSpace":  "310.48 GB",
+                                               "TotalSize":  "713.87 GB",
+                                               "UsedSpace":  "403.39 GB"
+                                           }
+                                       ]
+                     },
+    "DiagnosticSummary":  {
+                              "HealthIndicators":  {
+                                                       "Stopped_Critical_Services":  0,
+                                                       "Disk_C:":  "59.89 %",
+                                                       "Disk_D:":  "56.51 %",
+                                                       "CPU_Usage":  "4 %",
+                                                       "Stopped_Auto_Services":  9,
+                                                       "Memory_Usage":  "42.99 %"
+                                                   },
+                              "Warnings":  [
+                                               "Multiple automatic services are stopped: 9"
+                                           ],
+                              "HealthScore":  90,
+                              "GeneratedTime":  "2026-03-23 10:14:12"
+                          },
+    "Hardware":  {
+                     "Motherboard":  {
+                                         "SerialNumber":  "Default string",
+                                         "Manufacturer":  "MAXSUN",
+                                         "Model":  "MS-Challenger A520M-K",
+                                         "Version":  " "
+                                     },
+                     "Disks":  [
+                                   {
+                                       "Capacity":  "931.51 GB",
+                                       "Partitions":  [
+
+                                                      ],
+                                       "Model":  "CT1000P310SSD8",
+                                       "InterfaceType":  "SCSI"
+                                   }
+                               ],
+                     "CPU":  {
+                                 "Threads":  12,
+                                 "Cores":  6,
+                                 "Manufacturer":  "AuthenticAMD",
+                                 "MaxClockSpeed":  "3701 MHz",
+                                 "Model":  "AMD Ryzen 5 5600X 6-Core Processor             "
+                             },
+                     "Memory":  {
+                                    "TotalCapacity":  "31.95 GB",
+                                    "ModuleCount":  2,
+                                    "Modules":  [
+                                                    {
+                                                        "Capacity":  "16 GB",
+                                                        "Speed":  "2667 MHz",
+                                                        "Location":  "DIMM 0",
+                                                        "PartNumber":  "CL18-20-20 D4-3200"
+                                                    },
+                                                    {
+                                                        "Capacity":  "16 GB",
+                                                        "Speed":  "2667 MHz",
+                                                        "Location":  "DIMM 0",
+                                                        "PartNumber":  "CL18-20-20 D4-3200"
+                                                    }
+                                                ]
+                                },
+                     "GPU":  [
+                                 {
+                                     "VRAM":  "4 GB",
+                                     "Model":  "AMD Radeon RX 7650 GRE",
+                                     "DriverVersion":  "32.0.21030.2001",
+                                     "Resolution":  "1920 x 1080"
+                                 }
+                             ]
+                 }
+}

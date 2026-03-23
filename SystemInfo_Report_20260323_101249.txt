@@ -1,0 +1,32 @@
+﻿============================================================
+System Information Collection Report
+Generated: 2026-03-23 10:12:49
+============================================================
+
+[ServiceStatus]
+  Critical Services:
+    - Audiosrv: Running [Automatic]
+    - BITS: Stopped [Manual]
+    - Dhcp: Running [Automatic]
+    - Dnscache: Running [Automatic]
+    - EventLog: Running [Automatic]
+    - LanmanServer: Running [Automatic]
+    - LanmanWorkstation: Running [Automatic]
+    - PlugPlay: Running [Manual]
+    - Power: Running [Automatic]
+    - Spooler: Running [Automatic]
+    - Themes: Running [Automatic]
+    - WinDefend: Running [Automatic]
+    - Winmgmt: Running [Automatic]
+    - wuauserv: Running [Automatic]
+  Stopped Automatic Services:
+    - AsusUpdateCheck: Stopped
+    - cplspcon: Stopped
+    - edgeupdate: Stopped
+    - gpsvc: Stopped
+    - Intel(R) Platform License Manager Service: Stopped
+    - MapsBroker: Stopped
+    - RstMwService: Stopped
+    - sppsvc: Stopped
+    - TrustedInstaller: Stopped
+

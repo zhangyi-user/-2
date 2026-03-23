@@ -20,6 +20,12 @@ param(
     [switch]$UserConfig,
     
     [Parameter(Mandatory = $false)]
+    [switch]$ServiceStatus,
+    
+    [Parameter(Mandatory = $false)]
+    [switch]$DiagnosticSummary,
+    
+    [Parameter(Mandatory = $false)]
     [switch]$All,
     
     [Parameter(Mandatory = $false)]
@@ -451,6 +457,230 @@ function Get-UserConfig {
     return $userConfigData
 }
 
+function Get-ServiceStatus {
+    Write-SectionHeader "System Service Status"
+    
+    $serviceData = @{}
+    
+    $criticalServices = @(
+        "Winmgmt", "EventLog", "Spooler", "BITS", "wuauserv", "WinDefend",
+        "Dhcp", "Dnscache", "LanmanServer", "LanmanWorkstation",
+        "AudioSrv", "PlugPlay", "Power", "Themes", "Winmgmt"
+    ) | Select-Object -Unique
+    
+    try {
+        $services = Get-Service | Where-Object { $criticalServices -contains $_.Name }
+        $serviceList = @()
+        
+        Write-Host ""
+        Write-Host "[ Critical Services Status ]" -ForegroundColor Yellow
+        
+        foreach ($svc in $services) {
+            try {
+                $svcInfo = Get-CimInstance -ClassName Win32_Service -Filter "Name='$($svc.Name)'"
+                $startType = switch ($svcInfo.StartMode) {
+                    "Auto" { "Automatic" }
+                    "Manual" { "Manual" }
+                    "Disabled" { "Disabled" }
+                    default { $svcInfo.StartMode }
+                }
+                
+                $serviceStatus = @{
+                    "Name" = $svc.Name
+                    "DisplayName" = $svc.DisplayName
+                    "Status" = $svc.Status.ToString()
+                    "StartType" = $startType
+                }
+                $serviceList += $serviceStatus
+                
+                $statusColor = if ($svc.Status -eq "Running") { [ConsoleColor]::Green } else { [ConsoleColor]::Red }
+                Write-Host ("  {0,-20} : {1,-12} [{2}]" -f $svc.Name, $svc.Status, $startType) -ForegroundColor $statusColor
+            }
+            catch {
+                Write-Host "  Failed to get info for service: $($svc.Name)" -ForegroundColor Red
+            }
+        }
+        $serviceData["CriticalServices"] = $serviceList
+    }
+    catch {
+        Write-Host "  Failed to get service status: $_" -ForegroundColor Red
+    }
+    
+    try {
+        $stoppedAutoServices = Get-Service | Where-Object { 
+            $_.Status -ne "Running" -and $_.StartType -eq "Automatic"
+        } | Select-Object -First 15
+        
+        $stoppedList = @()
+        Write-Host ""
+        Write-Host "[ Stopped Automatic Services ]" -ForegroundColor Yellow
+        
+        if ($stoppedAutoServices.Count -gt 0) {
+            foreach ($svc in $stoppedAutoServices) {
+                $stoppedInfo = @{
+                    "Name" = $svc.Name
+                    "DisplayName" = $svc.DisplayName
+                    "Status" = $svc.Status.ToString()
+                }
+                $stoppedList += $stoppedInfo
+                Write-Item $svc.Name "Status: $($svc.Status)" -Color ([ConsoleColor]::Yellow)
+            }
+        }
+        else {
+            Write-Host "  All automatic services are running" -ForegroundColor Green
+        }
+        $serviceData["StoppedAutoServices"] = $stoppedList
+    }
+    catch {
+        Write-Host "  Failed to get stopped services: $_" -ForegroundColor Red
+    }
+    
+    $Script:ReportData["ServiceStatus"] = $serviceData
+    return $serviceData
+}
+
+function Get-DiagnosticSummary {
+    Write-SectionHeader "Quick Diagnostic Summary"
+    
+    $warnings = @()
+    $healthScore = 100
+    $summaryData = @{
+        "GeneratedTime" = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+        "Warnings" = @()
+        "HealthIndicators" = @{}
+    }
+    
+    Write-Host ""
+    Write-Host "[ System Health Analysis ]" -ForegroundColor Yellow
+    
+    if ($Script:ReportData.ContainsKey("SystemStatus")) {
+        $status = $Script:ReportData["SystemStatus"]
+        
+        if ($status.ContainsKey("CPU")) {
+            $cpuUsage = [double]($status["CPU"]["CurrentUsage"] -replace " %", "")
+            $summaryData["HealthIndicators"]["CPU_Usage"] = "$cpuUsage %"
+            
+            if ($cpuUsage -gt 80) {
+                $warnings += "CPU usage is high: $cpuUsage%"
+                $healthScore -= 15
+                Write-Host "  [WARNING] CPU usage is high: $cpuUsage%" -ForegroundColor Red
+            }
+            elseif ($cpuUsage -gt 60) {
+                $warnings += "CPU usage is moderate: $cpuUsage%"
+                $healthScore -= 5
+                Write-Host "  [NOTICE] CPU usage is moderate: $cpuUsage%" -ForegroundColor Yellow
+            }
+            else {
+                Write-Host "  [OK] CPU usage is normal: $cpuUsage%" -ForegroundColor Green
+            }
+        }
+        
+        if ($status.ContainsKey("Memory")) {
+            $memUsage = [double]($status["Memory"]["UsagePercent"] -replace " %", "")
+            $summaryData["HealthIndicators"]["Memory_Usage"] = "$memUsage %"
+            
+            if ($memUsage -gt 90) {
+                $warnings += "Memory usage is critical: $memUsage%"
+                $healthScore -= 20
+                Write-Host "  [WARNING] Memory usage is critical: $memUsage%" -ForegroundColor Red
+            }
+            elseif ($memUsage -gt 80) {
+                $warnings += "Memory usage is high: $memUsage%"
+                $healthScore -= 10
+                Write-Host "  [NOTICE] Memory usage is high: $memUsage%" -ForegroundColor Yellow
+            }
+            else {
+                Write-Host "  [OK] Memory usage is normal: $memUsage%" -ForegroundColor Green
+            }
+        }
+        
+        if ($status.ContainsKey("DiskSpace")) {
+            foreach ($disk in $status["DiskSpace"]) {
+                $diskUsage = [double]($disk["UsagePercent"] -replace " %", "")
+                $drive = $disk["Drive"]
+                $summaryData["HealthIndicators"]["Disk_$drive"] = "$diskUsage %"
+                
+                if ($diskUsage -gt 90) {
+                    $warnings += "Disk $drive is nearly full: $diskUsage%"
+                    $healthScore -= 15
+                    Write-Host "  [WARNING] Disk $drive is nearly full: $diskUsage%" -ForegroundColor Red
+                }
+                elseif ($diskUsage -gt 80) {
+                    $warnings += "Disk $drive usage is high: $diskUsage%"
+                    $healthScore -= 5
+                    Write-Host "  [NOTICE] Disk $drive usage is high: $diskUsage%" -ForegroundColor Yellow
+                }
+                else {
+                    Write-Host "  [OK] Disk $drive usage is normal: $diskUsage%" -ForegroundColor Green
+                }
+            }
+        }
+    }
+    
+    if ($Script:ReportData.ContainsKey("ServiceStatus")) {
+        $svcStatus = $Script:ReportData["ServiceStatus"]
+        
+        if ($svcStatus.ContainsKey("StoppedAutoServices")) {
+            $stoppedCount = $svcStatus["StoppedAutoServices"].Count
+            $summaryData["HealthIndicators"]["Stopped_Auto_Services"] = $stoppedCount
+            
+            if ($stoppedCount -gt 5) {
+                $warnings += "Multiple automatic services are stopped: $stoppedCount"
+                $healthScore -= 10
+                Write-Host "  [WARNING] Multiple automatic services are stopped: $stoppedCount" -ForegroundColor Red
+            }
+            elseif ($stoppedCount -gt 0) {
+                $warnings += "Some automatic services are stopped: $stoppedCount"
+                $healthScore -= 3
+                Write-Host "  [NOTICE] Some automatic services are stopped: $stoppedCount" -ForegroundColor Yellow
+            }
+            else {
+                Write-Host "  [OK] All automatic services are running" -ForegroundColor Green
+            }
+        }
+        
+        if ($svcStatus.ContainsKey("CriticalServices")) {
+            $stoppedCritical = ($svcStatus["CriticalServices"] | Where-Object { $_["Status"] -ne "Running" -and $_["StartType"] -eq "Automatic" }).Count
+            $summaryData["HealthIndicators"]["Stopped_Critical_Services"] = $stoppedCritical
+            
+            if ($stoppedCritical -gt 0) {
+                $warnings += "Critical automatic services are stopped: $stoppedCritical"
+                $healthScore -= 15
+                Write-Host "  [WARNING] Critical automatic services are stopped: $stoppedCritical" -ForegroundColor Red
+            }
+            else {
+                Write-Host "  [OK] All critical services are running" -ForegroundColor Green
+            }
+        }
+    }
+    
+    if ($healthScore -lt 0) { $healthScore = 0 }
+    $summaryData["HealthScore"] = $healthScore
+    $summaryData["Warnings"] = $warnings
+    
+    Write-Host ""
+    Write-Host "[ Overall Health Score ]" -ForegroundColor Yellow
+    $scoreColor = if ($healthScore -ge 80) { [ConsoleColor]::Green }
+                  elseif ($healthScore -ge 60) { [ConsoleColor]::Yellow }
+                  else { [ConsoleColor]::Red }
+    Write-Host "  System Health Score: $healthScore / 100" -ForegroundColor $scoreColor
+    
+    Write-Host ""
+    Write-Host "[ Diagnostic Summary ]" -ForegroundColor Yellow
+    if ($warnings.Count -eq 0) {
+        Write-Host "  System is healthy. No issues detected." -ForegroundColor Green
+    }
+    else {
+        Write-Host "  Found $($warnings.Count) issue(s):" -ForegroundColor Yellow
+        foreach ($warning in $warnings) {
+            Write-Host "    - $warning" -ForegroundColor Yellow
+        }
+    }
+    
+    $Script:ReportData["DiagnosticSummary"] = $summaryData
+    return $summaryData
+}
+
 function Export-Report {
     param(
         [Parameter(Mandatory = $true)]
@@ -496,8 +726,39 @@ function Export-Report {
             
             foreach ($category in $Script:ReportData.Keys) {
                 $output += "[$category]"
-                foreach ($item in $Script:ReportData[$category].Keys) {
-                    $output += "  $item : $($Script:ReportData[$category][$item])"
+                $categoryData = $Script:ReportData[$category]
+                
+                if ($category -eq "ServiceStatus") {
+                    if ($categoryData.ContainsKey("CriticalServices")) {
+                        $output += "  Critical Services:"
+                        foreach ($svc in $categoryData["CriticalServices"]) {
+                            $output += "    - $($svc['Name']): $($svc['Status']) [$($svc['StartType'])]"
+                        }
+                    }
+                    if ($categoryData.ContainsKey("StoppedAutoServices") -and $categoryData["StoppedAutoServices"].Count -gt 0) {
+                        $output += "  Stopped Automatic Services:"
+                        foreach ($svc in $categoryData["StoppedAutoServices"]) {
+                            $output += "    - $($svc['Name']): $($svc['Status'])"
+                        }
+                    }
+                }
+                elseif ($category -eq "DiagnosticSummary") {
+                    $output += "  Health Score: $($categoryData['HealthScore']) / 100"
+                    $output += "  Generated: $($categoryData['GeneratedTime'])"
+                    if ($categoryData["Warnings"].Count -gt 0) {
+                        $output += "  Warnings:"
+                        foreach ($warning in $categoryData["Warnings"]) {
+                            $output += "    - $warning"
+                        }
+                    }
+                    else {
+                        $output += "  Warnings: None - System is healthy"
+                    }
+                }
+                else {
+                    foreach ($item in $categoryData.Keys) {
+                        $output += "  $item : $($categoryData[$item])"
+                    }
                 }
                 $output += ""
             }
@@ -522,22 +783,32 @@ function Show-Menu {
     Write-Host "1. Collect Hardware Information"
     Write-Host "2. Collect System Status"
     Write-Host "3. Collect User Configuration"
-    Write-Host "4. Collect All Information"
-    Write-Host "5. Set Export Format (Current: $ExportFormat)"
-    Write-Host "6. Export Report"
-    Write-Host "7. Exit"
+    Write-Host "4. Collect Service Status"
+    Write-Host "5. Generate Diagnostic Summary"
+    Write-Host "6. Collect All Information"
+    Write-Host "7. Set Export Format (Current: $ExportFormat)"
+    Write-Host "8. Export Report"
+    Write-Host "9. Exit"
     Write-Host ""
-    Write-Host "Enter your choice (1-7): " -NoNewline
+    Write-Host "Enter your choice (1-9): " -NoNewline
 }
 
-if ($Hardware -or $SystemStatus -or $UserConfig -or $All) {
+if ($Hardware -or $SystemStatus -or $UserConfig -or $ServiceStatus -or $DiagnosticSummary -or $All) {
     if ($Hardware) { Get-HardwareInfo }
     if ($SystemStatus) { Get-SystemStatus }
     if ($UserConfig) { Get-UserConfig }
+    if ($ServiceStatus) { Get-ServiceStatus }
+    if ($DiagnosticSummary) { 
+        Get-SystemStatus
+        Get-ServiceStatus
+        Get-DiagnosticSummary 
+    }
     if ($All) {
         Get-HardwareInfo
         Get-SystemStatus
         Get-UserConfig
+        Get-ServiceStatus
+        Get-DiagnosticSummary
     }
     
     if ($ExportFormat -and $Script:ReportData.Count -gt 0) {
@@ -562,19 +833,31 @@ else {
                 Read-Host "Press Enter to continue..."
             }
             '4' {
-                Get-HardwareInfo
-                Get-SystemStatus
-                Get-UserConfig
+                Get-ServiceStatus
                 Read-Host "Press Enter to continue..."
             }
             '5' {
+                Get-SystemStatus
+                Get-ServiceStatus
+                Get-DiagnosticSummary
+                Read-Host "Press Enter to continue..."
+            }
+            '6' {
+                Get-HardwareInfo
+                Get-SystemStatus
+                Get-UserConfig
+                Get-ServiceStatus
+                Get-DiagnosticSummary
+                Read-Host "Press Enter to continue..."
+            }
+            '7' {
                 Write-Host ""
                 Write-Host "Select export format (JSON/CSV/TXT): " -NoNewline
                 $ExportFormat = Read-Host
                 Write-Host "Export format set to: $ExportFormat" -ForegroundColor Green
                 Read-Host "Press Enter to continue..."
             }
-            '6' {
+            '8' {
                 if ($Script:ReportData.Count -gt 0) {
                     Export-Report -Format $ExportFormat -Path $OutputPath
                 }
@@ -583,7 +866,7 @@ else {
                 }
                 Read-Host "Press Enter to continue..."
             }
-            '7' {
+            '9' {
                 Write-Host "Exiting..." -ForegroundColor Cyan
                 exit
             }

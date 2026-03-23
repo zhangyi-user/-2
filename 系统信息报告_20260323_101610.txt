@@ -1,0 +1,1064 @@
+﻿============================================================
+系统信息采集报告
+生成时间: 2026-03-23 10:16:10
+============================================================
+
+[硬件资产]
+  主板 :
+    制造商 : MAXSUN
+    版本 :  
+    序列号 : Default string
+    型号 : MS-Challenger A520M-K
+  内存 :
+    模块数 : 2
+    模块详情 :
+      [0] :
+        容量 : 16 GB
+        速度 : 2667 MHz
+        位置 : DIMM 0
+        型号 : CL18-20-20 D4-3200
+      [1] :
+        容量 : 16 GB
+        速度 : 2667 MHz
+        位置 : DIMM 0
+        型号 : CL18-20-20 D4-3200
+    总容量 : 31.95 GB
+  处理器 :
+    主频 : 3701 MHz
+    核心数 : 6
+    制造商 : AuthenticAMD
+    线程数 : 12
+    型号 : AMD Ryzen 5 5600X 6-Core Processor             
+  显卡 :
+    [0] :
+      分辨率 : 1920 x 1080
+      显存 : 4 GB
+      驱动版本 : 32.0.21030.2001
+      型号 : AMD Radeon RX 7650 GRE
+  磁盘 :
+    [0] :
+      容量 : 931.51 GB
+      分区 :
+      型号 : CT1000P310SSD8
+      接口类型 : SCSI
+
+[诊断摘要]
+  内存使用率 : 43.44 %
+  健康评分 : 85
+  磁盘检查 : 正常
+  健康状态 : 良好
+  服务状态 : 8 个服务异常
+  可用内存 : 18.07 GB
+  预警信息 :
+    [0] : 有 8 个自动启动服务未正常运行
+  CPU使用率 : 4 %
+
+[用户配置]
+  环境变量 :
+    SAFE_RM_PROTECTION_FLAG : c:\Users\Mayn\AppData\Local\Temp\safe-rm-protection-flag-2bb9e558-909c-4292-af29-8c4bf4ab42b6
+    TRAE_SANDBOX_LOG_DIR : c:\Users\Mayn\AppData\Roaming\Trae CN\logs\20260323T091448\Modular
+    TEMP : C:\Users\Mayn\AppData\Local\Temp
+    EFC_7836_1262719628 : 1
+    EFC_7836_2283032206 : 1
+    USERNAME : Mayn
+    SAFE_RM_SOURCE_FLAG : c:\Users\Mayn\AppData\Local\Temp\safe-rm-source-flag-7c0f8842-aeb8-4f1f-835f-594007351a82
+    PROCESSOR_LEVEL : 25
+    windir : C:\Windows
+    SAFE_RM_AUTO_ADD_TEMP : 1
+    TRAE_BRAND_NAME : Trae CN
+    ProgramFiles : C:\Program Files
+    Path : c:\\Users\\Mayn\\.trae-cn\\tools\\trae-gopls\\current;c:\\Users\\Mayn\\.trae-cn\\sdks\\workspaces\\2e9554e5\\versions\\node\\current;c:\\Users\\Mayn\\.trae-cn\\sdks\\versions\\node\\current;c:\Users\Mayn\.trae-cn\tools\trae-gopls\current;c:\Users\Mayn\.trae-cn\sdks\workspaces\2e9554e5\versions\node\current;c:\Users\Mayn\.trae-cn\sdks\versions\node\current;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Tencent\微信web开发者工具\dll;D:\nod;\;C:\ProgramData\chocolatey\bin;D:\Git\cmd;D:\;C:\Users\Mayn\AppData\Local\Microsoft\WindowsApps;C:\Program Files (x86)\Tencent\QQGameTempest\Hall.58195\;D:\Microsoft VS Code\bin;C:\Users\Mayn\AppData\Roaming\npm
+    SBOX_SHARED_DATA_NAME : \Sessions\1\BaseNamedObjects\Host_Shared_TRAE-SBX-9092-1774232137201847600
+    EFC_7836_3789132940 : 1
+    TERM_PROGRAM_VERSION : 1.107.1
+    TRAE_SANDBOX_STORAGE_PATH : C:\Users\Mayn\AppData\Roaming\Trae CN\ModularData\ai-agent\sandbox
+    PROCESSOR_IDENTIFIER : AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD
+    VSCODE_PYTHON_AUTOACTIVATE_GUARD : 1
+    TRAE_AI_SHELL_ID : 3
+    AI_AGENT : TRAE
+    ProgramW6432 : C:\Program Files
+    TERM_PRODUCT : Trae
+    TRAE_SANDBOX_COMMAND_LINE : powershell -ExecutionPolicy Bypass -File "C:\Users\Mayn\-2\系统信息采集工具.ps1"
+    USERPROFILE : C:\Users\Mayn
+    USERDOMAIN_ROAMINGPROFILE : DESKTOP-JK3MJJQ
+    ProgramFiles(x86) : C:\Program Files (x86)
+    XubeiGameServicePort : 23499
+    FPS_BROWSER_APP_PROFILE_STRING : Internet Explorer
+    SAFE_RM_DENIED_PATH : c:\Users\Mayn\-2\.vscode;c:\Users\Mayn\-2\.vscode;c:\Users\Mayn\-2\.trae;c:\Users\Mayn\-2\.trae;c:\Users\Mayn\-2\.git;c:\Users\Mayn\-2\.git
+    CommonProgramW6432 : C:\Program Files\Common Files
+    AHA_CHROME_CRASHPAD_PIPE_NAME : \\.\pipe\crashpad_13328_GJLHHYUATHIZFVDN
+    PATHEXT : .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL
+    ProgramData : C:\ProgramData
+    SESSIONNAME : Console
+    TRAE_SANDBOX_CLI_PATH : d:\Trae CN\resources\app\modules\sandbox\trae-sandbox.exe
+    SystemDrive : C:
+    CommonProgramFiles : C:\Program Files\Common Files
+    USERDOMAIN : DESKTOP-JK3MJJQ
+    HOMEDRIVE : C:
+    APPDATA : C:\Users\Mayn\AppData\Roaming
+    JAVA_HOME : C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\
+    TERM_PROGRAM : vscode
+    VSCODE_INJECTION : 1
+    PROCESSOR_ARCHITECTURE : AMD64
+    EFC_7836_2775293581 : 1
+    TRAE_SANDBOX_SOURCE_FLAG_PATH : c:\Users\Mayn\AppData\Local\Temp\sandbox-source-flag-6b73e26d-1a74-4cb4-8efe-dc013820b0b1
+    LOCALAPPDATA : C:\Users\Mayn\AppData\Local
+    CommonProgramFiles(x86) : C:\Program Files (x86)\Common Files
+    ZES_ENABLE_SYSMAN : 1
+    TMP : C:\Users\Mayn\AppData\Local\Temp
+    LOGONSERVER : \\DESKTOP-JK3MJJQ
+    SystemRoot : C:\Windows
+    ALLUSERSPROFILE : C:\ProgramData
+    HOMEPATH : \Users\Mayn
+    SAFE_RM_ALLOWED_PATH : c:\Users\Mayn\-2;c:\Users\Mayn\-2
+    isArchMatched : 1
+    FPS_BROWSER_USER_PROFILE_STRING : Default
+    LANG : zh_CN.UTF-8
+    ComSpec : C:\Windows\system32\cmd.exe
+    PROCESSOR_REVISION : 2102
+    ChocolateyInstall : C:\ProgramData\chocolatey
+    PSExecutionPolicyPreference : Bypass
+    TRAE_SANDBOX_TRACE_FILE : c:\Users\Mayn\AppData\Local\Temp\trae_sandbox_trace_3d7d9a98-48ef-4512-9459-cd1cedc62112.jsonl
+    COLORTERM : truecolor
+    VSCODE_GIT_ASKPASS_MAIN : d:\Trae CN\resources\app\extensions\git\dist\askpass-main.js
+    VSCODE_GIT_ASKPASS_NODE : D:\Trae CN\Trae CN.exe
+    GIT_ASKPASS : d:\Trae CN\resources\app\extensions\git\dist\askpass.sh
+    NUMBER_OF_PROCESSORS : 12
+    COMPUTERNAME : DESKTOP-JK3MJJQ
+    ChocolateyLastPathUpdate : 134127867428510898
+    TRAE_SANDBOX_CONFIG_NAME : 69c096bc9eb7b46dfe44c47c
+    OLLAMA_ORIGINS : chrome-extension://*
+    TRAE_JWT_TOKEN_PATH : C:\Users\Mayn\.trae-cn\trae-jwt-token
+    PSModulePath : C:\Users\Mayn\Documents\WindowsPowerShell\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules
+    TRAE_SANDBOX_DUMP_DIR : C:\Users\Mayn\AppData\Roaming\Trae CN\Crashpad\sandbox-pending
+    DriverData : C:\Windows\System32\Drivers\DriverData
+    OS : Windows_NT
+    PUBLIC : C:\Users\Public
+    EFC_7836_1592913036 : 1
+    OneDrive : C:\Users\Mayn\OneDrive
+    VSCODE_GIT_IPC_HANDLE : \\.\pipe\vscode-git-01f9f0b765-sock
+    VSCODE_GIT_ASKPASS_EXTRA_ARGS : 
+  开机启动项 :
+    [0] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : 360huabao
+      命令 : C:\Users\Mayn\AppData\Roaming\360huabao\360huabao.exe /hb:5 /from:2
+    [1] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : Steam
+      命令 : "D:\steam\steam.exe" -silent
+    [2] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : DingTalk
+      命令 : C:\Program Files (x86)\DingDing\DingtalkLauncher.exe /autorun
+    [3] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : BaiduYunDetect
+      命令 : "C:\Users\Mayn\AppData\Roaming\baidu\BaiduNetdisk\YunDetectService.exe"
+    [4] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : quark
+      命令 : "C:\Users\Mayn\AppData\Local\Programs\Quark\quark.exe" --launch-from=loginitem
+    [5] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : QuarkUpdaterTaskUser1.0.0.21
+      命令 : "C:\Users\Mayn\AppData\Local\QuarkUpdater\QuarkUpdater\1.0.0.21\updater.exe" --wake --enable-logging --vmodule=*/components/winhttp/*=1,*/components/update_client/*=2,*/chrome/updater/*=2,*/chrome/updater/quark/*=2,*/quark/utils/*=2
+    [6] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : LGHUB
+      命令 : "C:\Program Files\LGHUB\system_tray\lghub_system_tray.exe" --minimized
+    [7] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : nn
+      命令 : C:\Users\Mayn\AppData\Local\nn\nn.exe
+    [8] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : Feishu
+      命令 : "C:\Users\Mayn\AppData\Local\Feishu\Feishu.exe"
+    [9] :
+      用户 : DESKTOP-JK3MJJQ\Mayn
+      位置 : HKU\S-1-5-21-14508284-3392532388-2534651524-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : MicrosoftEdgeAutoLaunch_252156611891A16B5654035D34A4B521
+      命令 : "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --no-startup-window --win-session-start
+    [10] :
+      用户 : Public
+      位置 : HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : SecurityHealth
+      命令 : %windir%\system32\SecurityHealthSystray.exe
+    [11] :
+      用户 : Public
+      位置 : HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : RtkAudUService
+      命令 : "C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_c2fa179f72a88c18\RtkAudUService64.exe" -background
+    [12] :
+      用户 : Public
+      位置 : HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+      名称 : RTHDVCPL
+      命令 : "C:\Program Files\Realtek\Audio\HDA\RAVCpl64.exe" -s
+  计划任务 :
+    [0] :
+      下次运行时间 : 无
+      任务名称 : OneDrive Per-Machine Standalone Update Task
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [1] :
+      下次运行时间 : 无
+      任务名称 : OneDrive Reporting Task-S-1-5-21-14508284-3392532388-2534651524-1001
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [2] :
+      下次运行时间 : 无
+      任务名称 : OneDrive Startup Task-S-1-5-21-14508284-3392532388-2534651524-1001
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [3] :
+      下次运行时间 : 无
+      任务名称 : Openclaw Gateway
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [4] :
+      下次运行时间 : 无
+      任务名称 : WpsUpdateLogonTask_Mayn
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [5] :
+      下次运行时间 : 无
+      任务名称 : WpsUpdateTask_Mayn
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [6] :
+      下次运行时间 : 无
+      任务名称 : WpsWakeWnsLogonTask
+      状态 : Ready
+      路径 : \
+      上次运行时间 : 从未运行
+    [7] :
+      下次运行时间 : 无
+      任务名称 : Office Actions Server
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [8] :
+      下次运行时间 : 无
+      任务名称 : Office Automatic Updates 2.0
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [9] :
+      下次运行时间 : 无
+      任务名称 : Office Background Push Maintenance
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [10] :
+      下次运行时间 : 无
+      任务名称 : Office ClickToRun Service Monitor
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [11] :
+      下次运行时间 : 无
+      任务名称 : Office Feature Updates
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [12] :
+      下次运行时间 : 无
+      任务名称 : Office Feature Updates Logon
+      状态 : Ready
+      路径 : \Microsoft\Office\
+      上次运行时间 : 从未运行
+    [13] :
+      下次运行时间 : 无
+      任务名称 : .NET Framework NGEN v4.0.30319
+      状态 : Ready
+      路径 : \Microsoft\Windows\.NET Framework\
+      上次运行时间 : 从未运行
+    [14] :
+      下次运行时间 : 无
+      任务名称 : .NET Framework NGEN v4.0.30319 64
+      状态 : Ready
+      路径 : \Microsoft\Windows\.NET Framework\
+      上次运行时间 : 从未运行
+    [15] :
+      下次运行时间 : 无
+      任务名称 : RecoverabilityToastTask
+      状态 : Ready
+      路径 : \Microsoft\Windows\AccountHealth\
+      上次运行时间 : 从未运行
+    [16] :
+      下次运行时间 : 无
+      任务名称 : AD RMS Rights Policy Template Management (Manual)
+      状态 : Ready
+      路径 : \Microsoft\Windows\Active Directory Rights Management Services Client\
+      上次运行时间 : 从未运行
+    [17] :
+      下次运行时间 : 无
+      任务名称 : PolicyConverter
+      状态 : Ready
+      路径 : \Microsoft\Windows\AppID\
+      上次运行时间 : 从未运行
+    [18] :
+      下次运行时间 : 无
+      任务名称 : VerifiedPublisherCertStoreCheck
+      状态 : Ready
+      路径 : \Microsoft\Windows\AppID\
+      上次运行时间 : 从未运行
+    [19] :
+      下次运行时间 : 无
+      任务名称 : MareBackup
+      状态 : Ready
+      路径 : \Microsoft\Windows\Application Experience\
+      上次运行时间 : 从未运行
+  网络适配器 :
+    [0] :
+      Mac地址 : 00-E2-69-9C-EA-47
+      速度 : 1 Gbps
+      名称 : 以太网 3
+      MTU : 1500
+      描述 : Realtek PCIe GbE Family Controller #2
+      状态 : Up
+
+[服务状态]
+  服务列表 :
+    [0] :
+      运行状态 : 正在运行
+      服务名称 : AMD Crash Defender Service
+      路径 : C:\Windows\System32\DriverStore\FileRepository\amdfendr.inf_amd64_1aafc0a9b0693712\amdfendrsr.exe
+      显示名称 : AMD Crash Defender Service
+      启动类型 : 自动
+      进程ID : 2376
+    [1] :
+      运行状态 : 正在运行
+      服务名称 : AMD External Events Utility
+      路径 : C:\Windows\System32\DriverStore\FileRepository\u0420529.inf_amd64_94ad5a6c4d1a04e2\B419765\atiesrxx.exe
+      显示名称 : AMD External Events Utility
+      启动类型 : 自动
+      进程ID : 2384
+    [2] :
+      运行状态 : 正在运行
+      服务名称 : AmdPpkgSvc
+      路径 : C:\Windows\System32\DriverStore\FileRepository\amdppkg.inf_amd64_7bf038ca4e246b90\AmdPpkgSvc.exe
+      显示名称 : AMD Provisioning Packages Service
+      启动类型 : 自动
+      进程ID : 3908
+    [3] :
+      运行状态 : 正在运行
+      服务名称 : AndrowsSvr
+      路径 : "D:\Program Files\Tencent\Androws\Application\5.10.5200.4987\AndrowsSvr.exe"
+      显示名称 : AndrowsSvr
+      启动类型 : 自动
+      进程ID : 884
+    [4] :
+      运行状态 : 正在运行
+      服务名称 : AppXSvc
+      路径 : C:\Windows\system32\svchost.exe -k wsappx -p
+      显示名称 : AppX Deployment Service (AppXSVC)
+      启动类型 : 自动
+      进程ID : 6544
+    [5] :
+      运行状态 : 已停止
+      服务名称 : AsusUpdateCheck
+      路径 : C:\Windows\System32\AsusUpdateCheck.exe
+      显示名称 : AsusUpdateCheck
+      启动类型 : 自动
+      进程ID : 0
+    [6] :
+      运行状态 : 正在运行
+      服务名称 : AudioEndpointBuilder
+      路径 : C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : Windows Audio Endpoint Builder
+      启动类型 : 自动
+      进程ID : 2932
+    [7] :
+      运行状态 : 正在运行
+      服务名称 : Audiosrv
+      路径 : C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p
+      显示名称 : Windows Audio
+      启动类型 : 自动
+      进程ID : 3060
+    [8] :
+      运行状态 : 正在运行
+      服务名称 : BFE
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceNoNetworkFirewall -p
+      显示名称 : Base Filtering Engine
+      启动类型 : 自动
+      进程ID : 3468
+    [9] :
+      运行状态 : 已停止
+      服务名称 : BITS
+      路径 : C:\Windows\System32\svchost.exe -k netsvcs -p
+      显示名称 : Background Intelligent Transfer Service
+      启动类型 : 手动
+      进程ID : 0
+    [10] :
+      运行状态 : 正在运行
+      服务名称 : BrokerInfrastructure
+      路径 : C:\Windows\system32\svchost.exe -k DcomLaunch -p
+      显示名称 : Background Tasks Infrastructure Service
+      启动类型 : 自动
+      进程ID : 1420
+    [11] :
+      运行状态 : 正在运行
+      服务名称 : camsvc
+      路径 : C:\Windows\system32\svchost.exe -k osprivacy -p
+      显示名称 : 功能访问管理器服务
+      启动类型 : 自动
+      进程ID : 6536
+    [12] :
+      运行状态 : 正在运行
+      服务名称 : CDPSvc
+      路径 : C:\Windows\system32\svchost.exe -k LocalService -p
+      显示名称 : 连接设备平台服务
+      启动类型 : 自动
+      进程ID : 7592
+    [13] :
+      运行状态 : 正在运行
+      服务名称 : ClickToRunSvc
+      路径 : "C:\Program Files\Common Files\Microsoft Shared\ClickToRun\OfficeClickToRun.exe" /service
+      显示名称 : Microsoft Office Click-to-Run Service
+      启动类型 : 自动
+      进程ID : 3520
+    [14] :
+      运行状态 : 正在运行
+      服务名称 : CoreMessagingRegistrar
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceNoNetwork -p
+      显示名称 : CoreMessaging
+      启动类型 : 自动
+      进程ID : 1132
+    [15] :
+      运行状态 : 已停止
+      服务名称 : cplspcon
+      路径 : C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_1bc3d418b5ccbed9\IntelCpHDCPSvc.exe
+      显示名称 : Intel(R) Content Protection HDCP Service
+      启动类型 : 自动
+      进程ID : 0
+    [16] :
+      运行状态 : 正在运行
+      服务名称 : CryptSvc
+      路径 : C:\Windows\system32\svchost.exe -k NetworkService -p
+      显示名称 : Cryptographic Services
+      启动类型 : 自动
+      进程ID : 3876
+    [17] :
+      运行状态 : 正在运行
+      服务名称 : DcomLaunch
+      路径 : C:\Windows\system32\svchost.exe -k DcomLaunch -p
+      显示名称 : DCOM Server Process Launcher
+      启动类型 : 自动
+      进程ID : 1420
+    [18] :
+      运行状态 : 正在运行
+      服务名称 : DeepSurfService
+      路径 : D:\Program Files\DeepSurf\DeepSurfService.exe
+      显示名称 : DeepSurfService
+      启动类型 : 自动
+      进程ID : 3932
+    [19] :
+      运行状态 : 正在运行
+      服务名称 : Dhcp
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p
+      显示名称 : DHCP Client
+      启动类型 : 自动
+      进程ID : 3092
+    [20] :
+      运行状态 : 正在运行
+      服务名称 : DiagTrack
+      路径 : C:\Windows\System32\svchost.exe -k utcsvc -p
+      显示名称 : Connected User Experiences and Telemetry
+      启动类型 : 自动
+      进程ID : 3864
+    [21] :
+      运行状态 : 正在运行
+      服务名称 : DispBrokerDesktopSvc
+      路径 : C:\Windows\system32\svchost.exe -k LocalService -p
+      显示名称 : 显示策略服务
+      启动类型 : 自动
+      进程ID : 3484
+    [22] :
+      运行状态 : 正在运行
+      服务名称 : Dnscache
+      路径 : C:\Windows\system32\svchost.exe -k NetworkService -p
+      显示名称 : DNS Client
+      启动类型 : 自动
+      进程ID : 2140
+    [23] :
+      运行状态 : 正在运行
+      服务名称 : DoSvc
+      路径 : C:\Windows\System32\svchost.exe -k NetworkService -p
+      显示名称 : Delivery Optimization
+      启动类型 : 自动
+      进程ID : 7860
+    [24] :
+      运行状态 : 正在运行
+      服务名称 : DPS
+      路径 : C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p
+      显示名称 : Diagnostic Policy Service
+      启动类型 : 自动
+      进程ID : 3952
+    [25] :
+      运行状态 : 正在运行
+      服务名称 : DusmSvc
+      路径 : C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p -s DusmSvc
+      显示名称 : 数据使用量
+      启动类型 : 自动
+      进程ID : 3100
+    [26] :
+      运行状态 : 已停止
+      服务名称 : edgeupdate
+      路径 : "C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe" /svc
+      显示名称 : Microsoft Edge Update Service (edgeupdate)
+      启动类型 : 自动
+      进程ID : 0
+    [27] :
+      运行状态 : 正在运行
+      服务名称 : esifsvc
+      路径 : "C:\Windows\System32\DriverStore\FileRepository\dptf_cpu.inf_amd64_897ea327b3fe52f7\esif_uf.exe"
+      显示名称 : Intel(R) Dynamic Tuning service
+      启动类型 : 自动
+      进程ID : 4032
+    [28] :
+      运行状态 : 正在运行
+      服务名称 : EventLog
+      路径 : C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p
+      显示名称 : Windows Event Log
+      启动类型 : 自动
+      进程ID : 2368
+    [29] :
+      运行状态 : 正在运行
+      服务名称 : EventSystem
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceRedirectionGuard -p
+      显示名称 : COM+ Event System
+      启动类型 : 自动
+      进程ID : 2660
+    [30] :
+      运行状态 : 正在运行
+      服务名称 : FontCache
+      路径 : C:\Windows\system32\svchost.exe -k LocalService -p
+      显示名称 : Windows Font Cache Service
+      启动类型 : 自动
+      进程ID : 2940
+    [31] :
+      运行状态 : 正在运行
+      服务名称 : GameInputRedistService
+      路径 : "C:\Program Files\Microsoft GameInput\x64\GameInputRedistService.exe"
+      显示名称 : GameInput Redist Service
+      启动类型 : 自动
+      进程ID : 3940
+    [32] :
+      运行状态 : 正在运行
+      服务名称 : gpsvc
+      路径 : C:\Windows\system32\svchost.exe -k GPSvcGroup
+      显示名称 : Group Policy Client
+      启动类型 : 自动
+      进程ID : 21344
+    [33] :
+      运行状态 : 正在运行
+      服务名称 : igccservice
+      路径 : C:\Windows\System32\DriverStore\FileRepository\igcc_dch.inf_amd64_e8b8c9611f16578a\OneApp.IGCC.WinService.exe
+      显示名称 : Intel(R) Graphics Command Center Service
+      启动类型 : 自动
+      进程ID : 3888
+    [34] :
+      运行状态 : 正在运行
+      服务名称 : IKEEXT
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : IKE and AuthIP IPsec Keying Modules
+      启动类型 : 自动
+      进程ID : 3916
+    [35] :
+      运行状态 : 已停止
+      服务名称 : Intel(R) Platform License Manager Service
+      路径 : C:\Windows\System32\DriverStore\FileRepository\iclsclient.inf_amd64_740dc8aba9846dbb\lib\PlatformLicenseManagerService.exe
+      显示名称 : Intel(R) Platform License Manager Service
+      启动类型 : 自动
+      进程ID : 0
+    [36] :
+      运行状态 : 正在运行
+      服务名称 : InventorySvc
+      路径 : C:\Windows\system32\svchost.exe -k InvSvcGroup -p
+      显示名称 : 清单和兼容性评估服务
+      启动类型 : 自动
+      进程ID : 17156
+    [37] :
+      运行状态 : 正在运行
+      服务名称 : ipfsvc
+      路径 : C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_a50addc1f126c381\ipf_uf.exe
+      显示名称 : Intel(R) Innovation Platform Framework Service
+      启动类型 : 自动
+      进程ID : 3988
+    [38] :
+      运行状态 : 正在运行
+      服务名称 : iphlpsvc
+      路径 : C:\Windows\System32\svchost.exe -k NetSvcs -p
+      显示名称 : IP Helper
+      启动类型 : 自动
+      进程ID : 3924
+    [39] :
+      运行状态 : 正在运行
+      服务名称 : jhi_service
+      路径 : C:\Windows\System32\DriverStore\FileRepository\dal.inf_amd64_b5484efd38adbe8d\jhi_service.exe
+      显示名称 : Intel(R) Dynamic Application Loader Host Interface Service
+      启动类型 : 自动
+      进程ID : 4748
+    [40] :
+      运行状态 : 正在运行
+      服务名称 : LanmanServer
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : Server
+      启动类型 : 自动
+      进程ID : 9420
+    [41] :
+      运行状态 : 正在运行
+      服务名称 : LanmanWorkstation
+      路径 : C:\Windows\System32\svchost.exe -k NetworkService -p
+      显示名称 : Workstation
+      启动类型 : 自动
+      进程ID : 3604
+    [42] :
+      运行状态 : 正在运行
+      服务名称 : LGHUBUpdaterService
+      路径 : "C:\Program Files\LGHUB\lghub_updater.exe" --run-as-service
+      显示名称 : LGHUB Updater Service
+      启动类型 : 自动
+      进程ID : 4068
+    [43] :
+      运行状态 : 正在运行
+      服务名称 : logi_lamparray_service
+      路径 : C:\Windows\System32\DriverStore\FileRepository\logi_lamparray_usb.inf_amd64_e7cd8faef8863187\logi_lamparray_service.exe
+      显示名称 : Logitech LampArray Service
+      启动类型 : 自动
+      进程ID : 3972
+    [44] :
+      运行状态 : 已停止
+      服务名称 : MapsBroker
+      路径 : C:\Windows\System32\svchost.exe -k NetworkService -p
+      显示名称 : Downloaded Maps Manager
+      启动类型 : 自动
+      进程ID : 0
+    [45] :
+      运行状态 : 正在运行
+      服务名称 : MDCoreSvc
+      路径 : "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26010.5-0\MpDefenderCoreService.exe"
+      显示名称 : MDCoreSvc
+      启动类型 : 自动
+      进程ID : 4024
+    [46] :
+      运行状态 : 正在运行
+      服务名称 : mpssvc
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceNoNetworkFirewall -p
+      显示名称 : Windows Defender Firewall
+      启动类型 : 自动
+      进程ID : 3468
+    [47] :
+      运行状态 : 正在运行
+      服务名称 : netprofm
+      路径 : C:\Windows\System32\svchost.exe -k netprofm -p
+      显示名称 : Network List Service
+      启动类型 : 手动
+      进程ID : 2000
+    [48] :
+      运行状态 : 已停止
+      服务名称 : NlaSvc
+      路径 : C:\Windows\System32\svchost.exe -k netprofm -p
+      显示名称 : 网络位置感知
+      启动类型 : 手动
+      进程ID : 0
+    [49] :
+      运行状态 : 正在运行
+      服务名称 : nsi
+      路径 : C:\Windows\system32\svchost.exe -k LocalService -p
+      显示名称 : Network Store Interface Service
+      启动类型 : 自动
+      进程ID : 1924
+    [50] :
+      运行状态 : 正在运行
+      服务名称 : OfficePLUS Service
+      路径 : C:\Program Files\Microsoft OfficePLUS\3.14.0.4206\addin\MSOfficePLUSService.exe
+      显示名称 : OfficePLUS Service
+      启动类型 : 自动
+      进程ID : 4048
+    [51] :
+      运行状态 : 正在运行
+      服务名称 : PcaSvc
+      路径 : C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : Program Compatibility Assistant Service
+      启动类型 : 自动
+      进程ID : 10280
+    [52] :
+      运行状态 : 正在运行
+      服务名称 : PlugPlay
+      路径 : C:\Windows\system32\svchost.exe -k DcomLaunch -p
+      显示名称 : Plug and Play
+      启动类型 : 手动
+      进程ID : 1420
+    [53] :
+      运行状态 : 正在运行
+      服务名称 : PopupWindowsSvc
+      路径 : C:\Users\Mayn\AppData\Local\ZhwServer\server.exe
+      显示名称 : Device push message service
+      启动类型 : 自动
+      进程ID : 22988
+    [54] :
+      运行状态 : 正在运行
+      服务名称 : postgresql-x64-18
+      路径 : "D:\Postgresql\bin\pg_ctl.exe" runservice -N "postgresql-x64-18" -D "D:\Postgresql\data" -w
+      显示名称 : postgresql-x64-18 - PostgreSQL Server 18
+      启动类型 : 自动
+      进程ID : 4016
+    [55] :
+      运行状态 : 正在运行
+      服务名称 : Power
+      路径 : C:\Windows\system32\svchost.exe -k DcomLaunch -p
+      显示名称 : Power
+      启动类型 : 自动
+      进程ID : 1420
+    [56] :
+      运行状态 : 正在运行
+      服务名称 : ProfSvc
+      路径 : C:\Windows\system32\svchost.exe -k UserProfileService -p
+      显示名称 : User Profile Service
+      启动类型 : 自动
+      进程ID : 2548
+    [57] :
+      运行状态 : 正在运行
+      服务名称 : RpcEptMapper
+      路径 : C:\Windows\system32\svchost.exe -k RPCSS -p
+      显示名称 : RPC Endpoint Mapper
+      启动类型 : 自动
+      进程ID : 1548
+    [58] :
+      运行状态 : 正在运行
+      服务名称 : RpcSs
+      路径 : C:\Windows\system32\svchost.exe -k rpcss -p
+      显示名称 : Remote Procedure Call (RPC)
+      启动类型 : 自动
+      进程ID : 1548
+    [59] :
+      运行状态 : 已停止
+      服务名称 : RstMwService
+      路径 : C:\Windows\System32\DriverStore\FileRepository\iastorvd.inf_amd64_d0a29c6938d49066\RstMwService.exe
+      显示名称 : Intel(R) Storage Middleware Service
+      启动类型 : 自动
+      进程ID : 0
+    [60] :
+      运行状态 : 正在运行
+      服务名称 : RtkAudioUniversalService
+      路径 : C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_c2fa179f72a88c18\RtkAudUService64.exe
+      显示名称 : Realtek Audio Universal Service
+      启动类型 : 自动
+      进程ID : 2892
+    [61] :
+      运行状态 : 正在运行
+      服务名称 : SamSs
+      路径 : C:\Windows\system32\lsass.exe
+      显示名称 : Security Accounts Manager
+      启动类型 : 自动
+      进程ID : 1288
+    [62] :
+      运行状态 : 正在运行
+      服务名称 : Schedule
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : Task Scheduler
+      启动类型 : 自动
+      进程ID : 2320
+    [63] :
+      运行状态 : 正在运行
+      服务名称 : SENS
+      路径 : C:\Windows\system32\svchost.exe -k netsvcsRedirectionGuard -p
+      显示名称 : System Event Notification Service
+      启动类型 : 自动
+      进程ID : 2884
+    [64] :
+      运行状态 : 正在运行
+      服务名称 : Service KMSELDI
+      路径 : C:\Program Files\KMSpico\Service_KMS.exe
+      显示名称 : Service KMSELDI
+      启动类型 : 自动
+      进程ID : 3688
+    [65] :
+      运行状态 : 正在运行
+      服务名称 : ShellHWDetection
+      路径 : C:\Windows\System32\svchost.exe -k netsvcs -p
+      显示名称 : Shell Hardware Detection
+      启动类型 : 自动
+      进程ID : 3280
+    [66] :
+      运行状态 : 正在运行
+      服务名称 : Spooler
+      路径 : C:\Windows\System32\spoolsv.exe
+      显示名称 : Print Spooler
+      启动类型 : 自动
+      进程ID : 3408
+    [67] :
+      运行状态 : 已停止
+      服务名称 : sppsvc
+      路径 : C:\Windows\system32\sppsvc.exe
+      显示名称 : Software Protection
+      启动类型 : 自动
+      进程ID : 0
+    [68] :
+      运行状态 : 正在运行
+      服务名称 : StateRepository
+      路径 : C:\Windows\system32\svchost.exe -k appmodel -p
+      显示名称 : State Repository Service
+      启动类型 : 自动
+      进程ID : 3548
+    [69] :
+      运行状态 : 正在运行
+      服务名称 : StorSvc
+      路径 : C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : Storage Service
+      启动类型 : 自动
+      进程ID : 13604
+    [70] :
+      运行状态 : 正在运行
+      服务名称 : SysMain
+      路径 : C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : SysMain
+      启动类型 : 自动
+      进程ID : 2644
+    [71] :
+      运行状态 : 正在运行
+      服务名称 : SystemEventsBroker
+      路径 : C:\Windows\system32\svchost.exe -k DcomLaunch -p
+      显示名称 : System Events Broker
+      启动类型 : 自动
+      进程ID : 1420
+    [72] :
+      运行状态 : 已停止
+      服务名称 : TermService
+      路径 : C:\Windows\System32\svchost.exe -k NetworkService
+      显示名称 : Remote Desktop Services
+      启动类型 : 手动
+      进程ID : 0
+    [73] :
+      运行状态 : 正在运行
+      服务名称 : TextInputManagementService
+      路径 : C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : Text Input Management Service
+      启动类型 : 自动
+      进程ID : 2436
+    [74] :
+      运行状态 : 正在运行
+      服务名称 : Themes
+      路径 : C:\Windows\System32\svchost.exe -k netsvcs -p
+      显示名称 : Themes
+      启动类型 : 自动
+      进程ID : 2652
+    [75] :
+      运行状态 : 正在运行
+      服务名称 : ToDesk_Service
+      路径 : "C:\Program Files\ToDesk\ToDesk.exe" --runservice
+      显示名称 : ToDesk Service
+      启动类型 : 自动
+      进程ID : 4228
+    [76] :
+      运行状态 : 正在运行
+      服务名称 : TrkWks
+      路径 : C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : Distributed Link Tracking Client
+      启动类型 : 自动
+      进程ID : 4112
+    [77] :
+      运行状态 : 已停止
+      服务名称 : TrustedInstaller
+      路径 : C:\Windows\servicing\TrustedInstaller.exe
+      显示名称 : Windows Modules Installer
+      启动类型 : 自动
+      进程ID : 0
+    [78] :
+      运行状态 : 正在运行
+      服务名称 : UserManager
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : User Manager
+      启动类型 : 自动
+      进程ID : 2796
+    [79] :
+      运行状态 : 正在运行
+      服务名称 : UsoSvc
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : 更新 Orchestrator 服务
+      启动类型 : 自动
+      进程ID : 13912
+    [80] :
+      运行状态 : 正在运行
+      服务名称 : W32Time
+      路径 : C:\Windows\system32\svchost.exe -k LocalService
+      显示名称 : Windows Time
+      启动类型 : 自动
+      进程ID : 13652
+    [81] :
+      运行状态 : 正在运行
+      服务名称 : Wcmsvc
+      路径 : C:\Windows\system32\svchost.exe -k LocalServiceNetworkRestricted -p -s Wcmsvc
+      显示名称 : Windows Connection Manager
+      启动类型 : 自动
+      进程ID : 3240
+    [82] :
+      运行状态 : 正在运行
+      服务名称 : whesvc
+      路径 : C:\Windows\system32\svchost.exe -k whesvc -p
+      显示名称 : Windows 健康状况和优化体验
+      启动类型 : 自动
+      进程ID : 12608
+    [83] :
+      运行状态 : 正在运行
+      服务名称 : WinDefend
+      路径 : "C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26010.5-0\MsMpEng.exe"
+      显示名称 : Microsoft Defender 防病毒服务
+      启动类型 : 自动
+      进程ID : 4192
+    [84] :
+      运行状态 : 正在运行
+      服务名称 : Winmgmt
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : Windows Management Instrumentation
+      启动类型 : 自动
+      进程ID : 4128
+    [85] :
+      运行状态 : 正在运行
+      服务名称 : WMIRegistrationService
+      路径 : C:\Windows\System32\DriverStore\FileRepository\mewmiprov.inf_amd64_b966ea70c5407e74\WMIRegistrationService.exe
+      显示名称 : Intel(R) Management Engine WMI Provider Registration
+      启动类型 : 自动
+      进程ID : 4220
+    [86] :
+      运行状态 : 正在运行
+      服务名称 : WpnService
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : Windows 推送通知系统服务
+      启动类型 : 自动
+      进程ID : 4148
+    [87] :
+      运行状态 : 正在运行
+      服务名称 : WSAIFabricSvc
+      路径 : C:\Windows\system32\svchost.exe -k WSAIFabricSvcGroup -p
+      显示名称 : WSAIFabricSvc
+      启动类型 : 自动
+      进程ID : 6644
+    [88] :
+      运行状态 : 正在运行
+      服务名称 : wscsvc
+      路径 : C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p
+      显示名称 : 安全中心
+      启动类型 : 自动
+      进程ID : 22560
+    [89] :
+      运行状态 : 正在运行
+      服务名称 : WSearch
+      路径 : C:\Windows\system32\SearchIndexer.exe /Embedding
+      显示名称 : Windows Search
+      启动类型 : 自动
+      进程ID : 2496
+    [90] :
+      运行状态 : 正在运行
+      服务名称 : wuauserv
+      路径 : C:\Windows\system32\svchost.exe -k netsvcs -p
+      显示名称 : Windows 更新
+      启动类型 : 自动
+      进程ID : 12732
+    [91] :
+      运行状态 : 正在运行
+      服务名称 : cbdhsvc_58ddd
+      路径 : C:\Windows\system32\svchost.exe -k ClipboardSvcGroup -p
+      显示名称 : cbdhsvc_58ddd
+      启动类型 : 自动
+      进程ID : 8360
+    [92] :
+      运行状态 : 正在运行
+      服务名称 : CDPUserSvc_58ddd
+      路径 : C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      显示名称 : CDPUserSvc_58ddd
+      启动类型 : 自动
+      进程ID : 6996
+    [93] :
+      运行状态 : 正在运行
+      服务名称 : OneSyncSvc_58ddd
+      路径 : C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      显示名称 : OneSyncSvc_58ddd
+      启动类型 : 自动
+      进程ID : 20932
+    [94] :
+      运行状态 : 正在运行
+      服务名称 : webthreatdefusersvc_58ddd
+      路径 : C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p
+      显示名称 : webthreatdefusersvc_58ddd
+      启动类型 : 自动
+      进程ID : 7044
+    [95] :
+      运行状态 : 正在运行
+      服务名称 : WpnUserService_58ddd
+      路径 : C:\Windows\system32\svchost.exe -k UnistackSvcGroup
+      显示名称 : WpnUserService_58ddd
+      启动类型 : 自动
+      进程ID : 7092
+    [96] :
+      运行状态 : 正在运行
+      服务名称 : GamingServicesNet
+      路径 : "C:\Program Files\WindowsApps\Microsoft.GamingServices_34.111.20001.0_x64__8wekyb3d8bbwe\GamingServicesNet.exe"
+      显示名称 : Gaming Services
+      启动类型 : 自动
+      进程ID : 2968
+    [97] :
+      运行状态 : 正在运行
+      服务名称 : GamingServices
+      路径 : "C:\Program Files\WindowsApps\Microsoft.GamingServices_34.111.20001.0_x64__8wekyb3d8bbwe\GamingServices.exe"
+      显示名称 : Gaming Services
+      启动类型 : 自动
+      进程ID : 21288
+  统计 :
+    服务总数 : 98
+    正在运行 : 87
+    已停止 : 11
+
+[系统状态]
+  CPU状态 :
+    当前使用率 : 3 %
+  内存状态 :
+    使用率 : 43.11 %
+    可用 : 18.17 GB
+    已使用 : 13.77 GB
+    总内存 : 31.95 GB
+  开机信息 :
+    最后启动时间 : 2026-03-23 09:14:15
+    运行时长 : 1 小时 1 分钟 38 秒
+  磁盘空间 :
+    [0] :
+      总容量 : 200.00 GB
+      已使用 : 119.78 GB
+      使用率 : 59.89 %
+      卷标 : Windows
+      可用 : 80.22 GB
+      盘符 : C:
+    [1] :
+      总容量 : 713.87 GB
+      已使用 : 403.39 GB
+      使用率 : 56.51 %
+      卷标 : 
+      可用 : 310.48 GB
+      盘符 : D:
+  网络状态 :
+    [0] :
+      DNS服务器 : 192.168.1.1
+      网关 : 192.168.1.1
+      子网掩码 : 255.255.255.0
+      IP地址 : 192.168.1.16
+      描述 : Realtek PCIe GbE Family Controller #2
+      DHCP启用 : 是
+
